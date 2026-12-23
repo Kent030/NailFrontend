@@ -6,23 +6,25 @@
     <title>Lin Nail 居家工作室｜熟客專屬線上預約</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.15/locales-all.global.min.js"></script>
     <style>
         :root {
-            --rose-main: #B98E9A;
-            --rose-deep: #986B78;
-            --rose-soft: #EEDEE3;
-            --rose-blush: #FAF3F5;
-            --gold-accent: #C7A882;
-            --gold-light: #EFE3D3;
-            --ink-main: #4A3C41;
-            --ink-muted: #8B777F;
-            --card-bg: rgba(255, 255, 255, 0.84);
-            --card-border: rgba(255, 255, 255, 0.92);
+            --rose-main: #B98C99;
+            --rose-deep: #946674;
+            --rose-dark: #744B58;
+            --rose-soft: #EFE0E5;
+            --rose-blush: #FBF4F6;
+            --gold-main: #C6A477;
+            --gold-deep: #9E7B4E;
+            --gold-soft: #F4EAE0;
+            --ink-main: #45373C;
+            --ink-muted: #87737B;
+            --card-bg: rgba(255, 255, 255, 0.82);
+            --card-border: rgba(255, 255, 255, 0.94);
         }
 
         * { box-sizing: border-box; }
@@ -34,19 +36,30 @@
 
         body {
             background:
-                radial-gradient(circle at 12% 18%, rgba(244, 214, 223, 0.72) 0%, transparent 45%),
-                radial-gradient(circle at 88% 12%, rgba(245, 228, 208, 0.65) 0%, transparent 42%),
-                radial-gradient(circle at 85% 82%, rgba(235, 207, 219, 0.68) 0%, transparent 48%),
-                radial-gradient(circle at 15% 85%, rgba(248, 232, 222, 0.62) 0%, transparent 45%),
-                linear-gradient(155deg, #FBF6F7 0%, #F4E8EC 50%, #F8F0EC 100%);
+                radial-gradient(ellipse at 10% 12%, rgba(243, 211, 222, 0.78) 0%, transparent 46%),
+                radial-gradient(ellipse at 92% 10%, rgba(246, 227, 205, 0.72) 0%, transparent 44%),
+                radial-gradient(ellipse at 86% 86%, rgba(235, 203, 216, 0.72) 0%, transparent 48%),
+                radial-gradient(ellipse at 12% 88%, rgba(248, 232, 220, 0.68) 0%, transparent 46%),
+                linear-gradient(155deg, #FCF7F8 0%, #F4E7EB 50%, #F8EFEA 100%);
             background-attachment: fixed;
             color: var(--ink-main);
             font-family: 'Noto Sans TC', '微軟正黑體', -apple-system, BlinkMacSystemFont, sans-serif;
-            padding: 20px 12px 84px;
+            padding: 24px 12px 90px;
             position: relative;
         }
 
-        /* ================= 背景氛圍裝飾層（光暈＋兩側植物線條點綴） ================= */
+        /* 細緻絲絨紙張顆粒層 */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.032;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* ================= 兩側精品沙龍氛圍背景 ================= */
         .ambient-layer {
             position: fixed;
             inset: 0;
@@ -58,73 +71,109 @@
         .ambient-orb {
             position: absolute;
             border-radius: 50%;
-            filter: blur(55px);
-            opacity: 0.55;
-            animation: floatOrb 14s ease-in-out infinite alternate;
+            filter: blur(60px);
+            opacity: 0.56;
+            animation: floatOrb 15s ease-in-out infinite alternate;
         }
         .orb-1 {
-            width: 340px; height: 340px;
-            background: radial-gradient(circle, #F1C9D5, transparent 70%);
-            top: -80px; left: -90px;
+            width: 380px; height: 380px;
+            background: radial-gradient(circle, #F1C5D3, transparent 70%);
+            top: -110px; left: -110px;
         }
         .orb-2 {
-            width: 380px; height: 380px;
-            background: radial-gradient(circle, #F2DEC5, transparent 70%);
-            top: 28%; right: -120px;
-            animation-delay: -4s;
+            width: 420px; height: 420px;
+            background: radial-gradient(circle, #F3DDC1, transparent 70%);
+            top: 26%; right: -140px;
+            animation-delay: -5s;
         }
         .orb-3 {
-            width: 320px; height: 320px;
-            background: radial-gradient(circle, #E5C1D0, transparent 70%);
-            bottom: -70px; left: 8%;
-            animation-delay: -8s;
+            width: 350px; height: 350px;
+            background: radial-gradient(circle, #E5BDD0, transparent 70%);
+            bottom: -90px; left: 5%;
+            animation-delay: -9s;
         }
 
         @keyframes floatOrb {
             0%   { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(22px, 28px) scale(1.08); }
+            100% { transform: translate(26px, 32px) scale(1.09); }
+        }
+
+        /* 電腦版左右裝飾拱門框線 */
+        .side-arch {
+            position: fixed;
+            z-index: 0;
+            pointer-events: none;
+            border: 1px solid rgba(198, 164, 119, 0.24);
+            border-radius: 999px 999px 0 0;
+        }
+        .side-arch-left {
+            width: 240px; height: 420px;
+            left: -80px; top: 12%;
+            transform: rotate(-8deg);
+        }
+        .side-arch-right {
+            width: 260px; height: 440px;
+            right: -95px; bottom: 6%;
+            transform: rotate(7deg);
+            border-color: rgba(185, 140, 153, 0.24);
         }
 
         .botanical-decor {
             position: fixed;
             z-index: 0;
             pointer-events: none;
-            opacity: 0.52;
+            opacity: 0.62;
             transition: opacity 0.4s ease;
         }
         .botanical-left {
-            top: 7%;
-            left: -10px;
-            width: 240px;
+            top: 5%;
+            left: -8px;
+            width: 260px;
         }
         .botanical-right {
-            bottom: 4%;
-            right: -10px;
-            width: 250px;
+            bottom: 2%;
+            right: -8px;
+            width: 270px;
+        }
+
+        /* 漂浮珍珠光點與微光星芒 */
+        .pearl-dot {
+            position: fixed;
+            z-index: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #FFFFFF, #F1DDE3 65%, #D7B4BF);
+            box-shadow: 0 3px 10px rgba(148, 102, 116, 0.22);
+            opacity: 0.68;
+            pointer-events: none;
+            animation: pearlFloat 8s ease-in-out infinite alternate;
+        }
+        @keyframes pearlFloat {
+            0%   { transform: translateY(0); }
+            100% { transform: translateY(-12px); }
         }
 
         .sparkle-dot {
             position: fixed;
             z-index: 0;
             pointer-events: none;
-            color: var(--gold-accent);
-            opacity: 0.55;
-            animation: twinkle 4.5s ease-in-out infinite;
+            color: var(--gold-main);
+            opacity: 0.58;
+            animation: twinkle 4.2s ease-in-out infinite;
         }
         @keyframes twinkle {
-            0%, 100% { opacity: 0.28; transform: scale(0.92); }
-            50%      { opacity: 0.78; transform: scale(1.12); }
+            0%, 100% { opacity: 0.25; transform: scale(0.88) rotate(0deg); }
+            50%      { opacity: 0.85; transform: scale(1.16) rotate(12deg); }
         }
 
-        /* ================= 熟客登入鎖門頁（邀請函風格） ================= */
+        /* ================= 熟客登入鎖門頁（法式邀請函風格） ================= */
         #regularGateOverlay {
             position: fixed;
             inset: 0;
             z-index: 99999;
             background:
-                radial-gradient(circle at 18% 20%, rgba(243, 212, 222, 0.82) 0%, transparent 48%),
-                radial-gradient(circle at 82% 80%, rgba(244, 226, 206, 0.75) 0%, transparent 50%),
-                linear-gradient(155deg, #FBF6F7 0%, #F3E5EA 100%);
+                radial-gradient(circle at 15% 18%, rgba(243, 210, 221, 0.86) 0%, transparent 48%),
+                radial-gradient(circle at 85% 82%, rgba(245, 226, 204, 0.8) 0%, transparent 50%),
+                linear-gradient(155deg, #FCF7F8 0%, #F2E3E9 100%);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -135,17 +184,17 @@
         .gate-card {
             position: relative;
             background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
             width: 100%;
-            max-width: 420px;
-            padding: 38px 30px 32px;
-            border-radius: 28px;
-            border: 1px solid rgba(255, 255, 255, 0.95);
+            max-width: 430px;
+            padding: 42px 32px 34px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.96);
             box-shadow:
-                0 20px 50px rgba(152, 107, 120, 0.16),
-                0 4px 12px rgba(199, 168, 130, 0.1),
-                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+                0 24px 60px rgba(148, 102, 116, 0.18),
+                0 6px 18px rgba(198, 164, 119, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
             text-align: center;
             color: var(--ink-main);
             animation: fadeUp 0.55s ease both;
@@ -153,33 +202,42 @@
         .gate-card::before {
             content: "";
             position: absolute;
-            inset: 10px;
-            border-radius: 20px;
-            border: 1px solid rgba(199, 168, 130, 0.25);
+            inset: 11px;
+            border-radius: 21px;
+            border: 1px solid rgba(198, 164, 119, 0.3);
             pointer-events: none;
+        }
+        .gate-card::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 96px; height: 3px;
+            border-radius: 0 0 8px 8px;
+            background: linear-gradient(90deg, transparent, var(--gold-main), var(--rose-main), transparent);
         }
 
         .brand-emblem {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 54px;
-            height: 54px;
+            width: 58px;
+            height: 58px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #FBF2F5, #F3E2E8);
-            border: 1px solid rgba(199, 168, 130, 0.45);
+            background: linear-gradient(135deg, #FCF3F6, #F1DFE5);
+            border: 1px solid rgba(198, 164, 119, 0.5);
             color: var(--rose-deep);
-            margin-bottom: 12px;
-            box-shadow: 0 6px 16px rgba(185, 142, 154, 0.18);
+            margin-bottom: 14px;
+            box-shadow: 0 8px 20px rgba(185, 140, 153, 0.22);
         }
 
         .brand-en {
             font-family: 'Cormorant Garamond', Georgia, serif;
-            letter-spacing: 0.24em;
+            letter-spacing: 0.26em;
             font-size: 0.82rem;
-            color: var(--gold-accent);
+            color: var(--gold-deep);
             text-transform: uppercase;
-            font-weight: 600;
+            font-weight: 700;
             margin-bottom: 4px;
         }
 
@@ -188,8 +246,8 @@
             color: var(--rose-deep);
             font-weight: 700;
             margin-bottom: 6px;
-            font-size: 1.48rem;
-            letter-spacing: 0.06em;
+            font-size: 1.52rem;
+            letter-spacing: 0.08em;
         }
 
         .gold-divider {
@@ -198,31 +256,31 @@
             justify-content: center;
             gap: 10px;
             margin: 12px auto 18px;
-            color: var(--gold-accent);
-            font-size: 0.72rem;
+            color: var(--gold-main);
+            font-size: 0.74rem;
         }
         .gold-divider::before,
         .gold-divider::after {
             content: "";
-            width: 48px;
+            width: 54px;
             height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(199, 168, 130, 0.7), transparent);
+            background: linear-gradient(90deg, transparent, rgba(198, 164, 119, 0.78), transparent);
         }
 
         .gate-subtitle {
             font-size: 0.88rem;
             color: var(--ink-muted);
-            margin-bottom: 22px;
-            line-height: 1.65;
+            margin-bottom: 24px;
+            line-height: 1.7;
         }
 
         .gate-input-wrap {
             position: relative;
-            margin-bottom: 13px;
+            margin-bottom: 14px;
         }
         .gate-input-icon {
             position: absolute;
-            left: 14px;
+            left: 15px;
             top: 50%;
             transform: translateY(-50%);
             color: var(--rose-main);
@@ -231,40 +289,40 @@
         }
         .gate-input {
             width: 100%;
-            padding: 13px 14px 13px 42px;
-            border: 1.5px solid #EADCE0;
-            border-radius: 14px;
+            padding: 13px 15px 13px 44px;
+            border: 1.5px solid #EADCE1;
+            border-radius: 15px;
             font-size: 0.96rem;
             outline: none;
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.94);
             color: var(--ink-main);
-            transition: all 0.2s ease;
+            transition: all 0.22s ease;
         }
         .gate-input:focus {
             border-color: var(--rose-main);
-            box-shadow: 0 0 0 4px rgba(185, 142, 154, 0.16);
+            box-shadow: 0 0 0 4px rgba(185, 140, 153, 0.16);
             background: #FFFFFF;
         }
 
         .gate-btn {
             width: 100%;
-            padding: 13px;
-            background: linear-gradient(135deg, #C79EA9 0%, #A97B89 100%);
+            padding: 14px;
+            background: linear-gradient(135deg, #C99FA9 0%, #A57584 100%);
             color: #FFFFFF;
             border: none;
-            border-radius: 14px;
+            border-radius: 15px;
             font-size: 1rem;
             font-weight: 700;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.1em;
             cursor: pointer;
             margin-top: 6px;
-            box-shadow: 0 8px 20px rgba(169, 123, 137, 0.32);
+            box-shadow: 0 10px 24px rgba(165, 117, 132, 0.34);
             transition: all 0.22s ease;
         }
         .gate-btn:hover {
             transform: translateY(-1px);
-            box-shadow: 0 10px 24px rgba(169, 123, 137, 0.42);
-            background: linear-gradient(135deg, #BF939F 0%, #9A6D7B 100%);
+            box-shadow: 0 13px 28px rgba(165, 117, 132, 0.44);
+            background: linear-gradient(135deg, #BF939F 0%, #966876 100%);
         }
         .gate-btn:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
 
@@ -281,9 +339,9 @@
         }
 
         .gate-line-box {
-            margin-top: 22px;
+            margin-top: 24px;
             padding-top: 18px;
-            border-top: 1px dashed rgba(199, 168, 130, 0.45);
+            border-top: 1px dashed rgba(198, 164, 119, 0.48);
             font-size: 0.84rem;
             color: var(--ink-muted);
         }
@@ -291,129 +349,166 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 7px;
+            gap: 8px;
             margin-top: 10px;
-            padding: 10px 22px;
-            background: linear-gradient(135deg, #06C755, #05B04B);
+            padding: 10px 24px;
+            background: linear-gradient(135deg, #06C755, #05AE4A);
             color: #FFFFFF !important;
             text-decoration: none;
             border-radius: 999px;
             font-weight: 700;
             font-size: 0.88rem;
-            box-shadow: 0 6px 16px rgba(6, 199, 85, 0.24);
+            box-shadow: 0 7px 18px rgba(6, 199, 85, 0.26);
             transition: all 0.2s ease;
         }
         .gate-line-btn:hover {
             transform: translateY(-1px);
-            box-shadow: 0 8px 20px rgba(6, 199, 85, 0.34);
+            box-shadow: 0 10px 22px rgba(6, 199, 85, 0.36);
         }
 
         /* ================= 主預約畫面 ================= */
         #mainApp {
             display: none;
-            max-width: 860px;
+            max-width: 880px;
             margin: 0 auto;
             position: relative;
             z-index: 1;
         }
 
         @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(14px); }
+            from { opacity: 0; transform: translateY(16px); }
             to   { opacity: 1; transform: translateY(0); }
         }
 
         .glass-card {
             background: var(--card-bg);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-radius: 26px;
-            padding: 28px 26px;
-            margin-bottom: 22px;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 28px;
+            padding: 30px 28px;
+            margin-bottom: 24px;
             border: 1px solid var(--card-border);
             box-shadow:
-                0 14px 36px rgba(152, 107, 120, 0.11),
-                0 2px 8px rgba(199, 168, 130, 0.08);
-            animation: fadeUp 0.5s ease both;
+                0 16px 40px rgba(148, 102, 116, 0.11),
+                0 3px 10px rgba(198, 164, 119, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.92);
+            animation: fadeUp 0.55s ease both;
             position: relative;
         }
 
-        /* 頂部沙龍橫幅 */
+        /* 頂部沙龍精品橫幅 */
         .hero-card {
             text-align: center;
-            padding: 32px 24px 26px;
+            padding: 36px 26px 28px;
             background:
-                radial-gradient(circle at top right, rgba(242, 224, 206, 0.45), transparent 55%),
-                radial-gradient(circle at bottom left, rgba(242, 214, 224, 0.42), transparent 55%),
+                radial-gradient(circle at top right, rgba(244, 224, 202, 0.52), transparent 56%),
+                radial-gradient(circle at bottom left, rgba(243, 212, 224, 0.48), transparent 56%),
                 rgba(255, 255, 255, 0.86);
             overflow: hidden;
+        }
+        .hero-card::before {
+            content: "";
+            position: absolute;
+            inset: 10px;
+            border-radius: 20px;
+            border: 1px solid rgba(198, 164, 119, 0.24);
+            pointer-events: none;
         }
         .hero-card::after {
             content: "";
             position: absolute;
             top: 0; left: 50%;
             transform: translateX(-50%);
-            width: 120px; height: 3px;
-            border-radius: 0 0 6px 6px;
-            background: linear-gradient(90deg, transparent, var(--gold-accent), var(--rose-main), transparent);
+            width: 140px; height: 3px;
+            border-radius: 0 0 8px 8px;
+            background: linear-gradient(90deg, transparent, var(--gold-main), var(--rose-main), transparent);
         }
 
         .studio-title {
             font-family: 'Noto Serif TC', serif;
             color: var(--rose-deep);
             font-weight: 700;
-            font-size: 1.75rem;
-            letter-spacing: 0.08em;
+            font-size: 1.85rem;
+            letter-spacing: 0.1em;
+            margin-bottom: 6px;
+        }
+
+        .welcome-greeting {
+            font-size: 0.92rem;
+            color: var(--ink-muted);
             margin-bottom: 4px;
+        }
+        .welcome-greeting b {
+            color: var(--rose-dark);
+            font-weight: 700;
         }
 
         .vip-pill {
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            background: linear-gradient(135deg, #D9B782, #B9925B);
+            background: linear-gradient(135deg, #DFBE88, #B58C52);
             color: #FFFFFF;
-            padding: 4px 12px;
+            padding: 5px 14px;
             border-radius: 999px;
             font-size: 0.78rem;
             font-weight: 700;
-            letter-spacing: 0.05em;
-            box-shadow: 0 4px 12px rgba(185, 146, 91, 0.3);
-            margin-top: 6px;
+            letter-spacing: 0.06em;
+            box-shadow: 0 5px 14px rgba(181, 140, 82, 0.34);
+            margin-top: 8px;
         }
 
+        /* 動態步驟進度條 */
         .steps-bar {
             display: flex;
             justify-content: center;
             align-items: center;
             flex-wrap: wrap;
-            gap: 8px 14px;
-            margin-top: 16px;
+            gap: 8px 12px;
+            margin-top: 20px;
             font-size: 0.84rem;
             color: var(--ink-muted);
         }
         .step-chip {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            background: rgba(250, 243, 245, 0.9);
-            border: 1px solid #ECDDE2;
-            padding: 5px 12px;
+            gap: 7px;
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid #EADCE0;
+            padding: 6px 14px;
             border-radius: 999px;
+            transition: all 0.25s ease;
+        }
+        .step-chip.active {
+            border-color: var(--rose-main);
+            background: #FCF2F5;
+            color: var(--rose-dark);
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(185, 140, 153, 0.18);
+        }
+        .step-chip.done {
+            border-color: #B4D4B9;
+            background: #F1F8F2;
+            color: #366C41;
+            font-weight: 600;
         }
         .step-num {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 19px; height: 19px;
+            width: 20px; height: 20px;
             border-radius: 50%;
-            background: var(--rose-main);
+            background: #DFCCD2;
             color: #FFFFFF;
             font-size: 0.72rem;
             font-weight: 700;
+            transition: all 0.25s ease;
         }
+        .step-chip.active .step-num { background: var(--rose-deep); }
+        .step-chip.done .step-num { background: #6FA67B; }
 
         .hero-actions {
-            margin-top: 16px;
+            margin-top: 18px;
             display: flex;
             justify-content: center;
             gap: 10px;
@@ -423,21 +518,62 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 7px 16px;
+            padding: 8px 18px;
             border-radius: 999px;
-            border: 1px solid #DFC9D0;
-            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid #E1CAD2;
+            background: rgba(255, 255, 255, 0.88);
             color: var(--rose-deep);
             font-size: 0.84rem;
             font-weight: 600;
             text-decoration: none;
             cursor: pointer;
             transition: all 0.2s ease;
+            box-shadow: 0 3px 10px rgba(148, 102, 116, 0.08);
         }
         .quick-link-btn:hover {
             background: var(--rose-blush);
             border-color: var(--rose-main);
+            color: var(--rose-dark);
+            transform: translateY(-1px);
+        }
+
+        /* 預約小叮嚀收合卡 */
+        .notice-details {
+            margin-bottom: 22px;
+            background: rgba(255, 255, 255, 0.74);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(198, 164, 119, 0.35);
+            border-radius: 20px;
+            padding: 14px 20px;
+            box-shadow: 0 8px 22px rgba(148, 102, 116, 0.07);
+        }
+        .notice-details summary {
+            list-style: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: 'Noto Serif TC', serif;
+            font-weight: 700;
             color: var(--rose-deep);
+            font-size: 0.96rem;
+        }
+        .notice-details summary::-webkit-details-marker { display: none; }
+        .notice-arrow {
+            font-size: 0.78rem;
+            color: var(--gold-deep);
+            transition: transform 0.25s ease;
+        }
+        .notice-details[open] .notice-arrow { transform: rotate(180deg); }
+        .notice-list {
+            margin: 12px 0 2px;
+            padding-top: 12px;
+            border-top: 1px dashed rgba(198, 164, 119, 0.4);
+            padding-left: 18px;
+            font-size: 0.86rem;
+            color: var(--ink-muted);
+            line-height: 1.8;
         }
 
         /* 區塊標題 */
@@ -447,16 +583,16 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 8px;
-            margin-bottom: 16px;
-            padding-bottom: 12px;
+            margin-bottom: 18px;
+            padding-bottom: 13px;
             border-bottom: 1px solid #F2E4E8;
         }
         .section-title {
             font-family: 'Noto Serif TC', serif;
             color: var(--rose-deep);
             font-weight: 700;
-            font-size: 1.18rem;
-            letter-spacing: 0.04em;
+            font-size: 1.2rem;
+            letter-spacing: 0.05em;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -464,20 +600,20 @@
         }
         .section-tag {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 0.78rem;
-            letter-spacing: 0.15em;
+            font-size: 0.8rem;
+            letter-spacing: 0.16em;
             text-transform: uppercase;
-            color: var(--gold-accent);
-            font-weight: 600;
+            color: var(--gold-deep);
+            font-weight: 700;
         }
         .selected-pill {
-            background: #FBF2F5;
-            border: 1px solid #E8D2D9;
-            color: var(--rose-deep);
-            padding: 4px 12px;
+            background: linear-gradient(135deg, #FCF3F6, #F6E6EC);
+            border: 1px solid #E5CCD5;
+            color: var(--rose-dark);
+            padding: 5px 14px;
             border-radius: 999px;
             font-size: 0.82rem;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         /* 月曆圖例 */
@@ -485,7 +621,7 @@
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 14px;
+            gap: 16px;
             margin-bottom: 14px;
             font-size: 0.8rem;
             color: var(--ink-muted);
@@ -501,20 +637,25 @@
             display: inline-block;
         }
 
-        /* FullCalendar 輕奢美化 */
+        /* FullCalendar 輕奢圓角美化 */
         .fc { font-family: 'Noto Sans TC', sans-serif; }
+        .fc .fc-scrollgrid {
+            border-radius: 16px;
+            overflow: hidden;
+            border-color: #EFE0E5 !important;
+            background: rgba(255, 255, 255, 0.72);
+        }
         .fc-theme-standard td,
-        .fc-theme-standard th,
-        .fc-theme-standard .fc-scrollgrid {
-            border-color: #F2E5E9 !important;
+        .fc-theme-standard th {
+            border-color: #F3E6EA !important;
         }
         .fc .fc-col-header-cell {
-            background-color: #FCF7F9;
-            padding: 8px 0;
+            background: linear-gradient(180deg, #FCF6F8, #F8EEF1);
+            padding: 9px 0;
         }
         .fc .fc-col-header-cell-cushion {
             color: var(--rose-deep);
-            font-weight: 600;
+            font-weight: 700;
             font-size: 0.85rem;
             text-decoration: none;
         }
@@ -527,31 +668,31 @@
         }
         .fc .fc-toolbar-title {
             font-family: 'Noto Serif TC', serif !important;
-            font-size: 1.2rem !important;
+            font-size: 1.24rem !important;
             color: var(--ink-main);
             font-weight: 700;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.06em;
         }
         .fc .fc-button-primary {
-            background: linear-gradient(135deg, #C79EA9, #B08390) !important;
+            background: linear-gradient(135deg, #C99FA9, #AE808E) !important;
             border: none !important;
-            border-radius: 10px !important;
+            border-radius: 11px !important;
             font-size: 0.84rem !important;
-            padding: 6px 12px !important;
-            box-shadow: 0 3px 10px rgba(176, 131, 144, 0.25) !important;
+            padding: 6px 13px !important;
+            box-shadow: 0 4px 12px rgba(174, 128, 142, 0.28) !important;
         }
         .fc .fc-button-primary:hover {
-            background: linear-gradient(135deg, #B88D99, #9B6E7B) !important;
+            background: linear-gradient(135deg, #B88D99, #966876) !important;
         }
-        .fc .fc-button-primary:disabled { opacity: 0.5 !important; }
+        .fc .fc-button-primary:disabled { opacity: 0.48 !important; }
         .fc-daygrid-day {
             transition: background-color 0.18s ease;
             cursor: pointer;
         }
         .fc-daygrid-day:hover { background-color: #FDF7F9 !important; }
-        .fc-day-today { background-color: #FFF9F3 !important; }
+        .fc-day-today { background-color: #FFF9F2 !important; }
         .fc-daygrid-day.selected-day {
-            background-color: #F5E6EB !important;
+            background-color: #F6E6EC !important;
             box-shadow: inset 0 0 0 2px var(--rose-main);
         }
         .fc-daygrid-event {
@@ -562,23 +703,23 @@
             cursor: pointer;
             white-space: normal !important;
             margin: 2px 3px !important;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
         }
 
         /* 時段按鈕 */
         .slot-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
             gap: 10px;
         }
         .slot-btn {
-            padding: 12px 10px;
-            border-radius: 14px;
+            padding: 13px 10px;
+            border-radius: 15px;
             border: 1.5px solid #E5D2D8;
             background: #FFFFFF;
             color: var(--ink-main);
             font-weight: 700;
-            font-size: 0.94rem;
+            font-size: 0.95rem;
             cursor: pointer;
             transition: all 0.2s ease;
             display: flex;
@@ -590,13 +731,13 @@
             border-color: var(--rose-main);
             background-color: #FDF6F8;
             transform: translateY(-2px);
-            box-shadow: 0 6px 14px rgba(185, 142, 154, 0.16);
+            box-shadow: 0 7px 16px rgba(185, 140, 153, 0.18);
         }
         .slot-btn.active {
-            background: linear-gradient(135deg, #C79EA9 0%, #A97B89 100%);
+            background: linear-gradient(135deg, #C99FA9 0%, #A57584 100%);
             border-color: transparent;
             color: #FFFFFF;
-            box-shadow: 0 8px 18px rgba(169, 123, 137, 0.34);
+            box-shadow: 0 9px 20px rgba(165, 117, 132, 0.36);
             transform: translateY(-2px);
         }
         .slot-btn.booked {
@@ -609,18 +750,18 @@
         }
         .slot-btn.booked:hover { transform: none; box-shadow: none; }
 
-        /* 服務部位卡片選單 */
+        /* 服務部位卡片選單（4 格對稱） */
         .service-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
-            gap: 10px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 11px;
         }
         .service-chip {
             position: relative;
             border: 1.5px solid #E8D8DD;
-            background: rgba(255, 255, 255, 0.9);
-            border-radius: 14px;
-            padding: 11px 12px;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 16px;
+            padding: 14px 12px;
             text-align: left;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -628,25 +769,42 @@
         .service-chip:hover {
             border-color: var(--rose-main);
             background: #FDF7F9;
+            transform: translateY(-2px);
         }
         .service-chip.active {
             border-color: var(--rose-deep);
-            background: linear-gradient(135deg, #FCF3F6, #F7E8ED);
-            box-shadow: 0 6px 16px rgba(185, 142, 154, 0.2);
+            background: linear-gradient(145deg, #FDF4F7, #F6E5EB);
+            box-shadow: 0 8px 18px rgba(185, 140, 153, 0.22);
+            transform: translateY(-2px);
+        }
+        .service-chip.active::after {
+            content: "✓";
+            position: absolute;
+            top: 9px; right: 11px;
+            width: 19px; height: 19px;
+            border-radius: 50%;
+            background: var(--rose-deep);
+            color: #FFFFFF;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
         }
         .service-chip-title {
             font-weight: 700;
-            font-size: 0.94rem;
+            font-size: 0.95rem;
             color: var(--ink-main);
             display: block;
+            padding-right: 20px;
         }
         .service-chip-sub {
-            font-size: 0.75rem;
+            font-size: 0.76rem;
             color: var(--ink-muted);
             display: block;
-            margin-top: 2px;
+            margin-top: 4px;
         }
-        .service-chip.active .service-chip-title { color: var(--rose-deep); }
+        .service-chip.active .service-chip-title { color: var(--rose-dark); }
 
         /* 表單欄位美化 */
         .form-label-chic {
@@ -658,8 +816,8 @@
         }
         .chic-input {
             border: 1.5px solid #E9DBE0;
-            border-radius: 13px;
-            padding: 11px 14px;
+            border-radius: 14px;
+            padding: 11px 15px;
             font-size: 0.95rem;
             color: var(--ink-main);
             background: #FFFFFF;
@@ -667,7 +825,7 @@
         }
         .chic-input:focus {
             border-color: var(--rose-main);
-            box-shadow: 0 0 0 4px rgba(185, 142, 154, 0.15);
+            box-shadow: 0 0 0 4px rgba(185, 140, 153, 0.15);
             outline: none;
         }
         .chic-input[readonly] {
@@ -675,25 +833,42 @@
             color: #705F66;
         }
 
-        /* 精品訂金匯款卡片 */
+        /* 精品香檳金訂金匯款卡 */
         .remittance-card {
             position: relative;
-            background: linear-gradient(135deg, #FDF8F9 0%, #FAF3EE 100%);
-            border: 1px solid rgba(199, 168, 130, 0.48);
-            border-radius: 18px;
-            padding: 18px 18px 16px;
+            background:
+                radial-gradient(circle at top right, rgba(255, 255, 255, 0.7), transparent 55%),
+                linear-gradient(135deg, #FDF7F8 0%, #F8EFE6 100%);
+            border: 1px solid rgba(198, 164, 119, 0.52);
+            border-radius: 20px;
+            padding: 20px 20px 18px;
             margin-bottom: 18px;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            box-shadow:
+                0 8px 22px rgba(198, 164, 119, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        }
+        .remittance-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
         }
         .remittance-title {
             font-family: 'Noto Serif TC', serif;
-            color: #8B6570;
+            color: #845D69;
             font-weight: 700;
-            font-size: 1rem;
-            margin-bottom: 12px;
+            font-size: 1.02rem;
             display: flex;
             align-items: center;
             gap: 6px;
+        }
+        .remittance-tag {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.76rem;
+            letter-spacing: 0.16em;
+            color: var(--gold-deep);
+            font-weight: 700;
+            text-transform: uppercase;
         }
         .bank-info-row {
             display: flex;
@@ -701,32 +876,33 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 10px;
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.88);
             border: 1px solid #EFE0E5;
-            border-radius: 13px;
-            padding: 12px 14px;
+            border-radius: 14px;
+            padding: 13px 16px;
             margin-bottom: 12px;
         }
         .bank-acc-num {
             font-family: 'Cormorant Garamond', Georgia, monospace;
-            font-size: 1.2rem;
+            font-size: 1.28rem;
             font-weight: 700;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.08em;
             color: var(--ink-main);
         }
         .copy-acc-btn {
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             font-weight: 700;
-            padding: 6px 14px;
+            padding: 7px 16px;
             border-radius: 999px;
-            border: 1px solid var(--gold-accent);
+            border: 1px solid var(--gold-main);
             background: #FFFFFF;
-            color: #8C6D46;
+            color: var(--gold-deep);
             cursor: pointer;
             transition: all 0.2s ease;
         }
         .copy-acc-btn:hover {
-            background: var(--gold-accent);
+            background: linear-gradient(135deg, #D0AE81, #B6905E);
+            border-color: transparent;
             color: #FFFFFF;
         }
         .deposit-pills {
@@ -736,46 +912,69 @@
             margin-bottom: 12px;
         }
         .deposit-pill {
-            background: rgba(255, 255, 255, 0.72);
-            border: 1px solid #EFE2E6;
-            border-radius: 12px;
-            padding: 9px 12px;
+            background: rgba(255, 255, 255, 0.76);
+            border: 1.5px solid #EFE2E6;
+            border-radius: 13px;
+            padding: 10px 13px;
             font-size: 0.86rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            transition: all 0.22s ease;
+        }
+        .deposit-pill.highlight {
+            background: #FFFFFF;
+            border-color: var(--gold-main);
+            box-shadow: 0 4px 12px rgba(198, 164, 119, 0.2);
         }
         .deposit-price {
             font-weight: 700;
             color: var(--rose-deep);
-            font-size: 0.96rem;
+            font-size: 1rem;
         }
         .remittance-notice {
             font-size: 0.82rem;
             color: #A45D44;
-            line-height: 1.6;
+            line-height: 1.65;
             margin: 0;
         }
 
+        /* 送出前即時摘要條 */
+        .booking-summary-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: #FBF4F6;
+            border: 1px solid #EBD6DD;
+            border-radius: 14px;
+            padding: 11px 16px;
+            margin-bottom: 14px;
+            font-size: 0.86rem;
+            color: var(--ink-muted);
+        }
+        .booking-summary-bar b { color: var(--rose-dark); }
+
         /* 主送出按鈕 */
         .btn-theme {
-            background: linear-gradient(135deg, #C79EA9 0%, #A97B89 100%);
+            background: linear-gradient(135deg, #C99FA9 0%, #A57584 100%);
             color: #FFFFFF;
             border: none;
-            border-radius: 15px;
-            padding: 14px;
+            border-radius: 16px;
+            padding: 15px;
             font-weight: 700;
-            font-size: 1.02rem;
-            letter-spacing: 0.08em;
+            font-size: 1.04rem;
+            letter-spacing: 0.1em;
             width: 100%;
-            box-shadow: 0 10px 24px rgba(169, 123, 137, 0.34);
+            box-shadow: 0 12px 26px rgba(165, 117, 132, 0.36);
             transition: all 0.22s ease;
         }
         .btn-theme:hover {
-            background: linear-gradient(135deg, #BE929E 0%, #996C7A 100%);
+            background: linear-gradient(135deg, #BF939F 0%, #966876 100%);
             color: #FFFFFF;
             transform: translateY(-1px);
-            box-shadow: 0 12px 28px rgba(169, 123, 137, 0.42);
+            box-shadow: 0 14px 30px rgba(165, 117, 132, 0.44);
         }
         .btn-theme:disabled { opacity: 0.65; transform: none; }
 
@@ -784,8 +983,8 @@
             position: relative;
             border: 1px solid #ECDCE1;
             border-left: 4px solid var(--rose-main);
-            border-radius: 16px;
-            padding: 15px 16px;
+            border-radius: 18px;
+            padding: 16px 18px;
             margin-top: 12px;
             background: linear-gradient(135deg, #FFFFFF 0%, #FDF8FA 100%);
             display: flex;
@@ -793,17 +992,17 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 12px;
-            box-shadow: 0 4px 14px rgba(152, 107, 120, 0.07);
+            box-shadow: 0 5px 16px rgba(148, 102, 116, 0.08);
         }
         .booking-time-highlight {
             font-weight: 700;
-            color: var(--rose-deep);
-            font-size: 1rem;
+            color: var(--rose-dark);
+            font-size: 1.02rem;
         }
         .status-pill {
-            background: linear-gradient(135deg, #8EB597, #729B7C);
+            background: linear-gradient(135deg, #8AB594, #6C9876);
             color: #FFFFFF;
-            padding: 5px 12px;
+            padding: 5px 13px;
             border-radius: 999px;
             font-size: 0.8rem;
             font-weight: 700;
@@ -812,7 +1011,7 @@
             border: 1px solid #DFA3AD;
             color: #BD5967;
             background: #FFFFFF;
-            padding: 5px 12px;
+            padding: 5px 13px;
             border-radius: 999px;
             font-size: 0.8rem;
             font-weight: 600;
@@ -826,11 +1025,11 @@
             text-align: center;
             color: var(--ink-muted);
             font-size: 0.82rem;
-            padding: 8px 0 16px;
+            padding: 10px 0 18px;
         }
         .studio-footer a {
             color: var(--rose-deep);
-            font-weight: 600;
+            font-weight: 700;
             text-decoration: none;
             border-bottom: 1px dashed var(--rose-main);
         }
@@ -842,15 +1041,15 @@
             bottom: 16px;
             right: 16px;
             z-index: 9998;
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border: 1px solid #E5D4DA;
             color: var(--ink-main);
-            padding: 8px 15px;
+            padding: 8px 16px;
             border-radius: 999px;
             font-size: 0.84rem;
-            box-shadow: 0 8px 22px rgba(152, 107, 120, 0.16);
+            box-shadow: 0 8px 24px rgba(148, 102, 116, 0.18);
         }
         #regularUserBadge button {
             border: none;
@@ -864,61 +1063,70 @@
         }
         #regularUserBadge button:hover { text-decoration: underline; }
 
-        @media (max-width: 992px) {
-            .botanical-decor { opacity: 0.24; width: 170px; }
+        @media (max-width: 1100px) {
+            .side-arch { display: none; }
+            .botanical-decor { opacity: 0.24; width: 175px; }
+        }
+        @media (max-width: 768px) {
+            .service-grid { grid-template-columns: repeat(2, 1fr); }
         }
         @media (max-width: 576px) {
-            body { padding: 12px 10px 80px; }
+            body { padding: 14px 10px 84px; }
             .glass-card { padding: 20px 15px; border-radius: 22px; }
-            .studio-title { font-size: 1.45rem; }
+            .studio-title { font-size: 1.48rem; }
             .deposit-pills { grid-template-columns: 1fr; }
             .fc-daygrid-event { font-size: 0.68rem !important; padding: 2px 3px !important; }
-            .botanical-decor { opacity: 0.18; width: 140px; }
+            .botanical-decor { opacity: 0.16; width: 140px; }
         }
     </style>
 </head>
 <body>
 
-<!-- ================= 背景氛圍與兩側植物線條點綴 ================= -->
+<!-- ================= 背景氛圍與兩側花葉拱門點綴 ================= -->
 <div class="ambient-layer" aria-hidden="true">
     <div class="ambient-orb orb-1"></div>
     <div class="ambient-orb orb-2"></div>
     <div class="ambient-orb orb-3"></div>
+    <div class="side-arch side-arch-left"></div>
+    <div class="side-arch side-arch-right"></div>
 
     <!-- 左側細緻香檳金植物枝葉線條 -->
-    <svg class="botanical-decor botanical-left" viewBox="0 0 240 420" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 405C36 330 48 250 112 165C148 117 184 78 216 24" stroke="#C7A882" stroke-width="1.3" stroke-linecap="round"/>
-        <path d="M55 292C25 270 14 238 22 204C54 214 75 245 55 292Z" stroke="#C59CA8" stroke-width="1.2" fill="rgba(238,222,227,0.35)"/>
-        <path d="M77 224C112 222 142 202 156 174C122 166 90 185 77 224Z" stroke="#C7A882" stroke-width="1.2" fill="rgba(239,227,211,0.32)"/>
-        <path d="M114 162C90 135 88 98 104 68C131 85 138 124 114 162Z" stroke="#C59CA8" stroke-width="1.2" fill="rgba(238,222,227,0.3)"/>
-        <path d="M150 116C180 116 208 102 224 80C194 72 165 86 150 116Z" stroke="#C7A882" stroke-width="1.2" fill="rgba(239,227,211,0.28)"/>
-        <circle cx="176" cy="52" r="3" fill="#C7A882" opacity="0.7"/>
-        <circle cx="42" cy="160" r="2.5" fill="#C59CA8" opacity="0.7"/>
-        <path d="M188 150L191 158L199 161L191 164L188 172L185 164L177 161L185 158L188 150Z" fill="#C7A882" opacity="0.65"/>
+    <svg class="botanical-decor botanical-left" viewBox="0 0 260 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 425C40 342 52 258 118 172C156 122 192 80 228 22" stroke="#C6A477" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M58 308C26 284 14 250 24 214C58 225 80 258 58 308Z" stroke="#C49BA8" stroke-width="1.2" fill="rgba(239,224,229,0.38)"/>
+        <path d="M82 234C118 232 150 210 165 180C129 172 96 192 82 234Z" stroke="#C6A477" stroke-width="1.2" fill="rgba(244,234,224,0.38)"/>
+        <path d="M120 168C95 140 93 102 110 70C138 88 145 128 120 168Z" stroke="#C49BA8" stroke-width="1.2" fill="rgba(239,224,229,0.34)"/>
+        <path d="M158 120C190 120 220 105 236 82C204 74 174 88 158 120Z" stroke="#C6A477" stroke-width="1.2" fill="rgba(244,234,224,0.34)"/>
+        <circle cx="186" cy="54" r="3.2" fill="#C6A477" opacity="0.72"/>
+        <circle cx="44" cy="166" r="2.8" fill="#C49BA8" opacity="0.72"/>
+        <path d="M198 158L201 166L209 169L201 172L198 180L195 172L187 169L195 166L198 158Z" fill="#C6A477" opacity="0.7"/>
     </svg>
 
     <!-- 右側細緻玫瑰金花葉線條 -->
-    <svg class="botanical-decor botanical-right" viewBox="0 0 250 420" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M235 410C208 326 190 252 128 168C94 122 60 80 28 22" stroke="#C59CA8" stroke-width="1.3" stroke-linecap="round"/>
-        <path d="M192 296C222 272 234 240 224 206C192 216 172 248 192 296Z" stroke="#C7A882" stroke-width="1.2" fill="rgba(239,227,211,0.32)"/>
-        <path d="M166 226C130 226 98 206 84 176C118 168 152 186 166 226Z" stroke="#C59CA8" stroke-width="1.2" fill="rgba(238,222,227,0.34)"/>
-        <path d="M126 162C150 132 152 96 136 66C108 84 102 124 126 162Z" stroke="#C7A882" stroke-width="1.2" fill="rgba(239,227,211,0.3)"/>
-        <path d="M92 114C62 114 34 100 18 78C48 70 77 84 92 114Z" stroke="#C59CA8" stroke-width="1.2" fill="rgba(238,222,227,0.28)"/>
-        <circle cx="64" cy="48" r="3" fill="#C59CA8" opacity="0.7"/>
-        <circle cx="204" cy="148" r="2.5" fill="#C7A882" opacity="0.7"/>
-        <path d="M52 252L55 260L63 263L55 266L52 274L49 266L41 263L49 260L52 252Z" fill="#C7A882" opacity="0.65"/>
+    <svg class="botanical-decor botanical-right" viewBox="0 0 270 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M255 430C226 340 206 262 140 175C102 126 66 82 32 22" stroke="#C49BA8" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M208 310C240 284 252 250 242 214C208 225 186 258 208 310Z" stroke="#C6A477" stroke-width="1.2" fill="rgba(244,234,224,0.38)"/>
+        <path d="M180 236C142 236 108 214 92 182C128 174 164 194 180 236Z" stroke="#C49BA8" stroke-width="1.2" fill="rgba(239,224,229,0.38)"/>
+        <path d="M138 168C164 136 166 98 148 66C118 85 112 128 138 168Z" stroke="#C6A477" stroke-width="1.2" fill="rgba(244,234,224,0.34)"/>
+        <path d="M100 118C68 118 38 103 20 80C52 72 84 86 100 118Z" stroke="#C49BA8" stroke-width="1.2" fill="rgba(239,224,229,0.34)"/>
+        <circle cx="70" cy="48" r="3.2" fill="#C49BA8" opacity="0.72"/>
+        <circle cx="220" cy="154" r="2.8" fill="#C6A477" opacity="0.72"/>
+        <path d="M56 264L59 272L67 275L59 278L56 286L53 278L45 275L53 272L56 264Z" fill="#C6A477" opacity="0.7"/>
     </svg>
 
-    <div class="sparkle-dot" style="top: 18%; right: 14%; font-size: 16px;">✦</div>
-    <div class="sparkle-dot" style="top: 56%; left: 6%; font-size: 13px; animation-delay: -1.8s;">✧</div>
-    <div class="sparkle-dot" style="bottom: 24%; right: 8%; font-size: 14px; animation-delay: -3.1s;">✦</div>
+    <div class="pearl-dot" style="width:10px; height:10px; top:24%; left:5%;"></div>
+    <div class="pearl-dot" style="width:7px; height:7px; top:68%; right:6%; animation-delay:-3s;"></div>
+    <div class="pearl-dot" style="width:9px; height:9px; bottom:18%; left:9%; animation-delay:-5s;"></div>
+    <div class="sparkle-dot" style="top: 16%; right: 12%; font-size: 17px;">✦</div>
+    <div class="sparkle-dot" style="top: 52%; left: 5%; font-size: 14px; animation-delay: -1.8s;">✧</div>
+    <div class="sparkle-dot" style="bottom: 24%; right: 9%; font-size: 15px; animation-delay: -3.1s;">✦</div>
 </div>
 
 <!-- ================= 熟客專屬登入鎖門頁 ================= -->
 <div id="regularGateOverlay">
     <div class="gate-card">
         <div class="brand-emblem">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 3l1.9 5.3L19 10.2l-5.1 1.9L12 17.5l-1.9-5.4L5 10.2l5.1-1.9L12 3z"/>
                 <path d="M18.5 16l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/>
             </svg>
@@ -944,7 +1152,7 @@
             <input type="tel" id="gatePhone" class="gate-input" placeholder="請輸入手機號碼（例：0912345678）">
         </div>
 
-        <button id="gateSubmitBtn" class="gate-btn" onclick="verifyRegularLogin()">登入預約系統</button>
+        <button id="gateSubmitBtn" class="gate-btn" onclick="verifyRegularLogin()">進入預約系統</button>
 
         <div id="gateErrorBox" class="gate-error"></div>
 
@@ -965,25 +1173,39 @@
     <div class="glass-card hero-card">
         <div class="brand-en">Lin Nail • Private Nail Salon</div>
         <h2 class="studio-title">Lin Nail 居家工作室</h2>
+        <div class="welcome-greeting">歡迎回來，<b id="heroUserName">貴賓</b> ✨</div>
         <div id="vipBadgeWrap" style="display:none;">
-            <span class="vip-pill">👑 VIP 專屬禮遇</span>
+            <span class="vip-pill">👑 VIP 熟客優先預約權限</span>
         </div>
 
         <div class="steps-bar">
-            <span class="step-chip"><span class="step-num">1</span> 點選日期</span>
-            <span class="step-chip"><span class="step-num">2</span> 挑選時段</span>
-            <span class="step-chip"><span class="step-num">3</span> 送出預約</span>
+            <span class="step-chip active" id="stepChip1"><span class="step-num" id="stepNum1">1</span> 點選日期</span>
+            <span class="step-chip" id="stepChip2"><span class="step-num" id="stepNum2">2</span> 挑選時段</span>
+            <span class="step-chip" id="stepChip3"><span class="step-num" id="stepNum3">3</span> 確認送出</span>
         </div>
 
         <div class="hero-actions">
             <button type="button" class="quick-link-btn" onclick="document.getElementById('myBookingsCard').scrollIntoView({behavior:'smooth'})">
-                🔍 查看我的預約
+                🔍 我的預約紀錄
             </button>
             <a href="https://line.me/R/ti/p/@713auxkr" target="_blank" class="quick-link-btn">
                 💬 聯繫官方 LINE
             </a>
         </div>
     </div>
+
+    <!-- 預約小叮嚀（可展開收合） -->
+    <details class="notice-details">
+        <summary>
+            <span>🌸 預約小叮嚀與訂金規範</span>
+            <span class="notice-arrow">▼</span>
+        </summary>
+        <ul class="notice-list">
+            <li>本系統為熟客專屬預約管道，送出預約後請於 <b>3 天內</b> 完成訂金匯款並通知老闆（逾期系統將自動釋出時段）。</li>
+            <li>本甲預約訂金為 <b>$500</b>、延長預約訂金為 <b>$1000</b>；若尚未匯款，末五碼欄位可先填寫「稍後」。</li>
+            <li>如需取消請於下方「查詢我的預約」操作，若已匯款請私訊官方 LINE 聯繫退款。</li>
+        </ul>
+    </details>
 
     <!-- 月曆區塊 -->
     <div class="glass-card">
@@ -993,7 +1215,7 @@
         </div>
 
         <div class="calendar-legend">
-            <span class="legend-item"><span class="legend-dot" style="background:#79B783;"></span> 可預約</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#79B783;"></span> 可預約空檔</span>
             <span class="legend-item"><span class="legend-dot" style="background:#E3A5AE;"></span> 已被預約</span>
             <span class="legend-item"><span class="legend-dot" style="background:#C2B7BB;"></span> 店休日</span>
         </div>
@@ -1045,16 +1267,15 @@
                     <span class="service-chip-title">💎 手部延甲</span>
                     <span class="service-chip-sub">延長訂金 $1000</span>
                 </button>
-                <button type="button" class="service-chip" data-value="純卸甲" onclick="selectService('純卸甲', this)">
-                    <span class="service-chip-title">🫧 純卸甲</span>
-                    <span class="service-chip-sub">本甲卸除保養</span>
-                </button>
             </div>
         </div>
 
         <!-- 訂金匯款資訊 -->
         <div class="remittance-card">
-            <div class="remittance-title">🏦 訂金匯款資訊</div>
+            <div class="remittance-head">
+                <div class="remittance-title">🏦 訂金匯款資訊</div>
+                <span class="remittance-tag">Deposit Info</span>
+            </div>
             <div class="bank-info-row">
                 <div>
                     <div style="font-size:0.8rem; color:var(--ink-muted);">台新銀行 (812)</div>
@@ -1063,11 +1284,11 @@
                 <button type="button" class="copy-acc-btn" onclick="copyBankAccount()">📋 複製帳號</button>
             </div>
             <div class="deposit-pills">
-                <div class="deposit-pill">
+                <div class="deposit-pill highlight" id="depositNormalPill">
                     <span>🔸 預約本甲訂金</span>
                     <span class="deposit-price">$500</span>
                 </div>
-                <div class="deposit-pill">
+                <div class="deposit-pill" id="depositExtPill">
                     <span>🔸 預約延長訂金</span>
                     <span class="deposit-price">$1000</span>
                 </div>
@@ -1077,9 +1298,15 @@
             </p>
         </div>
 
-        <div class="mb-4">
+        <div class="mb-3">
             <label class="form-label-chic">匯款帳號後5碼（若尚未匯款請填寫「稍後」）</label>
             <input type="text" id="remittanceLast5" class="form-control chic-input" placeholder="例如：12345 或 稍後">
+        </div>
+
+        <!-- 送出前即時摘要 -->
+        <div class="booking-summary-bar" id="liveSummaryBar">
+            <span>本次預約摘要：<b id="summarySlotText">尚未選擇日期與時段</b></span>
+            <span>項目：<b id="summaryServiceText">手部</b></span>
         </div>
 
         <button id="submitBookingBtn" class="btn-theme" onclick="submitBooking()">✨ 確認送出預約</button>
@@ -1100,7 +1327,7 @@
                 <input type="tel" id="searchPhone" class="form-control chic-input" placeholder="手機號碼">
             </div>
             <div class="col-md-2 col-2">
-                <button class="btn w-100" onclick="searchMyBookings()" style="background:#F8EDF0; border:1.5px solid #DFC5CE; color:var(--rose-deep); font-weight:700; border-radius:13px; padding:11px 6px;">查詢</button>
+                <button class="btn w-100" onclick="searchMyBookings()" style="background:#F8EDF0; border:1.5px solid #DFC5CE; color:var(--rose-deep); font-weight:700; border-radius:14px; padding:11px 6px;">查詢</button>
             </div>
         </div>
         <div id="myBookingsResult" class="mt-2"></div>
@@ -1135,6 +1362,38 @@
         const box = document.getElementById("gateErrorBox");
         box.innerText = msg;
         box.style.display = "block";
+    }
+
+    function updateStepsUI() {
+        const c1 = document.getElementById("stepChip1");
+        const c2 = document.getElementById("stepChip2");
+        const c3 = document.getElementById("stepChip3");
+        const n1 = document.getElementById("stepNum1");
+        const n2 = document.getElementById("stepNum2");
+        const n3 = document.getElementById("stepNum3");
+
+        [c1, c2, c3].forEach(c => c.classList.remove("active", "done"));
+        n1.innerText = "1"; n2.innerText = "2"; n3.innerText = "3";
+
+        if (!selectedDate) {
+            c1.classList.add("active");
+        } else if (!selectedTime) {
+            c1.classList.add("done"); n1.innerText = "✓";
+            c2.classList.add("active");
+        } else {
+            c1.classList.add("done"); n1.innerText = "✓";
+            c2.classList.add("done"); n2.innerText = "✓";
+            c3.classList.add("active");
+        }
+
+        const summarySlot = document.getElementById("summarySlotText");
+        if (selectedDate && selectedTime) {
+            summarySlot.innerText = `${selectedDate} ${selectedTime}`;
+        } else if (selectedDate) {
+            summarySlot.innerText = `${selectedDate}（請選擇時段）`;
+        } else {
+            summarySlot.innerText = "尚未選擇日期與時段";
+        }
     }
 
     ["gateName", "gatePhone"].forEach(id => {
@@ -1182,7 +1441,7 @@
         } finally {
             if (!isSilent) {
                 btn.disabled = false;
-                btn.innerText = "登入預約系統";
+                btn.innerText = "進入預約系統";
             }
         }
     }
@@ -1191,6 +1450,7 @@
         document.getElementById("regularGateOverlay").style.display = "none";
         document.getElementById("mainApp").style.display = "block";
 
+        document.getElementById("heroUserName").innerText = name;
         document.getElementById("regularUserLabel").innerText = `👤 ${name}`;
         document.getElementById("regularUserBadge").style.display = "block";
 
@@ -1203,6 +1463,7 @@
         document.getElementById("searchName").value = name;
         document.getElementById("searchPhone").value = phone;
 
+        updateStepsUI();
         initCalendarAndData();
     }
 
@@ -1302,14 +1563,21 @@
     // ================= 3. 點選日期、時段與服務 =================
     function selectService(val, btnEl) {
         document.getElementById("serviceType").value = val;
+        document.getElementById("summaryServiceText").innerText = val;
         document.querySelectorAll(".service-chip").forEach(el => el.classList.remove("active"));
         btnEl.classList.add("active");
+
+        // 動態高亮對應訂金卡片
+        const isExt = val.includes("延甲");
+        document.getElementById("depositNormalPill").classList.toggle("highlight", !isExt);
+        document.getElementById("depositExtPill").classList.toggle("highlight", isExt);
     }
 
     async function selectDate(dateStr, preselectTime) {
         selectedDate = dateStr;
         selectedTime = "";
         document.getElementById("selectedDateBadge").innerText = `已選日期：${dateStr}`;
+        updateStepsUI();
 
         document.querySelectorAll(".fc-daygrid-day.selected-day").forEach(el => el.classList.remove("selected-day"));
         const dayCell = document.querySelector(`.fc-daygrid-day[data-date="${dateStr}"]`);
@@ -1343,6 +1611,7 @@
             });
             html += `</div>`;
             container.innerHTML = html;
+            updateStepsUI();
 
             if (preselectTime) {
                 document.getElementById("bookingSection").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1357,14 +1626,14 @@
         document.querySelectorAll(".slot-btn").forEach(b => b.classList.remove("active"));
         btnEl.classList.add("active");
         document.getElementById("selectedDateBadge").innerText = `已選時段：${selectedDate} ${selectedTime}`;
+        updateStepsUI();
     }
 
     function copyBankAccount() {
         const acc = "28881006847540";
+        const notify = () => Swal.fire({ title: "已複製台新銀行帳號", icon: "success", toast: true, position: "top-end", timer: 1600, showConfirmButton: false });
         if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(acc).then(() => {
-                Swal.fire({ title: "已複製台新銀行帳號", icon: "success", toast: true, position: "top-end", timer: 1600, showConfirmButton: false });
-            });
+            navigator.clipboard.writeText(acc).then(notify);
         } else {
             const temp = document.createElement("input");
             temp.value = acc;
@@ -1372,7 +1641,7 @@
             temp.select();
             document.execCommand("copy");
             document.body.removeChild(temp);
-            Swal.fire({ title: "已複製台新銀行帳號", icon: "success", toast: true, position: "top-end", timer: 1600, showConfirmButton: false });
+            notify();
         }
     }
 
@@ -1384,11 +1653,11 @@
         const last5 = document.getElementById("remittanceLast5").value.trim();
 
         if (!selectedDate || !selectedTime) {
-            Swal.fire({ title: "請先選擇時段", text: "請先在上方月曆點選日期，並選擇一個「✨ 可預約」的時間喔！", icon: "warning", confirmButtonColor: "#B98E9A" });
+            Swal.fire({ title: "請先選擇時段", text: "請先在上方月曆點選日期，並選擇一個「✨ 可預約」的時間喔！", icon: "warning", confirmButtonColor: "#B98C99" });
             return;
         }
         if (!last5) {
-            Swal.fire({ title: "請填寫匯款末5碼", text: "若尚未匯款，請填寫「稍後」即可送出預約。", icon: "warning", confirmButtonColor: "#B98E9A" });
+            Swal.fire({ title: "請填寫匯款末5碼", text: "若尚未匯款，請填寫「稍後」即可送出預約。", icon: "warning", confirmButtonColor: "#B98C99" });
             return;
         }
 
@@ -1415,19 +1684,20 @@
                     title: "預約成功！",
                     html: `時間：<b>${selectedDate} ${selectedTime}</b><br>部位：<b>${serviceType}</b><br><small class="text-muted">提醒：請於三天內完成訂金匯款並通知老闆喔！</small>`,
                     icon: "success",
-                    confirmButtonColor: "#B98E9A"
+                    confirmButtonColor: "#B98C99"
                 });
                 document.getElementById("remittanceLast5").value = "";
                 selectedTime = "";
+                updateStepsUI();
                 await refreshAllData();
                 await selectDate(selectedDate, "");
             } else {
-                Swal.fire({ title: "無法預約", text: data.detail || "預約失敗，請重新整理後再試。", icon: "error", confirmButtonColor: "#B98E9A" });
+                Swal.fire({ title: "無法預約", text: data.detail || "預約失敗，請重新整理後再試。", icon: "error", confirmButtonColor: "#B98C99" });
                 await refreshAllData();
                 await selectDate(selectedDate, "");
             }
         } catch (e) {
-            Swal.fire({ title: "連線錯誤", text: "無法連線至伺服器，請稍後再試。", icon: "error", confirmButtonColor: "#B98E9A" });
+            Swal.fire({ title: "連線錯誤", text: "無法連線至伺服器，請稍後再試。", icon: "error", confirmButtonColor: "#B98C99" });
         } finally {
             btn.disabled = false;
             btn.innerText = "✨ 確認送出預約";
@@ -1484,7 +1754,7 @@
                     <div class="small" style="color:var(--ink-muted);">匯款末5碼：${b.remittance_last_5 || "-"}</div>
                 </div>
                 <div class="d-flex align-items-center gap-2">
-                    <span class="status-pill">已確認</span>
+                    <span class="status-pill">✓ 已確認</span>
                     <button class="btn-cancel-booking" onclick="cancelMyBooking(${b.id}, '${formatDisplayTime(b.start_time)}')">取消預約</button>
                 </div>
             </div>
@@ -1506,14 +1776,14 @@
         try {
             const res = await fetch(`${API_URL}/bookings/${bookingId}`, { method: "DELETE" });
             if (res.ok) {
-                Swal.fire({ title: "已取消預約", text: "若已匯款訂金，請私訊官方 LINE 聯繫老闆處理退款。", icon: "success", confirmButtonColor: "#B98E9A" });
+                Swal.fire({ title: "已取消預約", text: "若已匯款訂金，請私訊官方 LINE 聯繫老闆處理退款。", icon: "success", confirmButtonColor: "#B98C99" });
                 await refreshAllData();
                 if (selectedDate) await selectDate(selectedDate, "");
             } else {
-                Swal.fire({ title: "取消失敗", text: "找不到此預約紀錄，請重新整理。", icon: "error", confirmButtonColor: "#B98E9A" });
+                Swal.fire({ title: "取消失敗", text: "找不到此預約紀錄，請重新整理。", icon: "error", confirmButtonColor: "#B98C99" });
             }
         } catch (e) {
-            Swal.fire({ title: "連線錯誤", text: "無法連線至伺服器，請稍後再試。", icon: "error", confirmButtonColor: "#B98E9A" });
+            Swal.fire({ title: "連線錯誤", text: "無法連線至伺服器，請稍後再試。", icon: "error", confirmButtonColor: "#B98C99" });
         }
     }
 
