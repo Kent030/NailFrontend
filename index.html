@@ -1,119 +1,298 @@
-<!-- ================= 熟客專屬登入鎖門模組 START ================= -->
-<style>
-    #regularGateOverlay {
-        position: fixed;
-        inset: 0;
-        z-index: 99999;
-        background-color: #F5EEF0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 20px;
-        font-family: '微軟正黑體', sans-serif;
-    }
-    .gate-card {
-        background: #FFFFFF;
-        width: 100%;
-        max-width: 400px;
-        padding: 32px 26px;
-        border-radius: 22px;
-        box-shadow: 0 10px 30px rgba(174, 139, 150, 0.22);
-        text-align: center;
-        color: #5C4E54;
-    }
-    .gate-card h3 {
-        color: #AE8B96;
-        font-weight: bold;
-        margin-bottom: 8px;
-        font-size: 1.4rem;
-    }
-    .gate-subtitle {
-        font-size: 0.9rem;
-        color: #8A737A;
-        margin-bottom: 22px;
-        line-height: 1.6;
-    }
-    .gate-input {
-        width: 100%;
-        padding: 12px 14px;
-        margin-bottom: 12px;
-        border: 1.5px solid #E0D4D8;
-        border-radius: 12px;
-        font-size: 1rem;
-        outline: none;
-        box-sizing: border-box;
-    }
-    .gate-input:focus {
-        border-color: #AE8B96;
-    }
-    .gate-btn {
-        width: 100%;
-        padding: 12px;
-        background-color: #C2A3AC;
-        color: #FFFFFF;
-        border: none;
-        border-radius: 12px;
-        font-size: 1rem;
-        font-weight: bold;
-        cursor: pointer;
-        margin-top: 4px;
-    }
-    .gate-btn:hover { background-color: #AE8B96; }
-    .gate-btn:disabled { opacity: 0.65; cursor: not-allowed; }
-    .gate-error {
-        display: none;
-        margin-top: 14px;
-        padding: 12px;
-        border-radius: 12px;
-        background-color: #FFF4F5;
-        border: 1px solid #F1C4C9;
-        color: #B94A54;
-        font-size: 0.9rem;
-        line-height: 1.5;
-    }
-    .gate-line-box {
-        margin-top: 20px;
-        padding-top: 16px;
-        border-top: 1px dashed #E0D4D8;
-        font-size: 0.85rem;
-        color: #8A737A;
-    }
-    .gate-line-btn {
-        display: inline-block;
-        margin-top: 8px;
-        padding: 9px 18px;
-        background-color: #06C755;
-        color: #FFFFFF !important;
-        text-decoration: none;
-        border-radius: 20px;
-        font-weight: bold;
-        font-size: 0.9rem;
-    }
-    #regularUserBadge {
-        display: none;
-        position: fixed;
-        bottom: 14px;
-        right: 14px;
-        z-index: 9998;
-        background: rgba(255, 255, 255, 0.95);
-        border: 1px solid #E0D4D8;
-        color: #5C4E54;
-        padding: 6px 12px;
-        border-radius: 20px;
-        font-size: 0.82rem;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    }
-    #regularUserBadge button {
-        border: none;
-        background: none;
-        color: #AE8B96;
-        font-weight: bold;
-        cursor: pointer;
-        margin-left: 6px;
-        text-decoration: underline;
-    }
-</style>
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Lin Nail 居家工作室 - 線上預約系統</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.15/locales-all.global.min.js"></script>
+    <style>
+        body {
+            background-color: #F5EEF0;
+            color: #5C4E54;
+            font-family: '微軟正黑體', -apple-system, BlinkMacSystemFont, sans-serif;
+            padding: 16px 10px 70px;
+        }
 
+        /* ================= 熟客登入鎖門頁 ================= */
+        #regularGateOverlay {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background-color: #F5EEF0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .gate-card {
+            background: #FFFFFF;
+            width: 100%;
+            max-width: 400px;
+            padding: 32px 26px;
+            border-radius: 22px;
+            box-shadow: 0 10px 30px rgba(174, 139, 150, 0.22);
+            text-align: center;
+            color: #5C4E54;
+        }
+        .gate-card h3 {
+            color: #AE8B96;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 1.4rem;
+        }
+        .gate-subtitle {
+            font-size: 0.9rem;
+            color: #8A737A;
+            margin-bottom: 22px;
+            line-height: 1.6;
+        }
+        .gate-input {
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            border: 1.5px solid #E0D4D8;
+            border-radius: 12px;
+            font-size: 1rem;
+            outline: none;
+            box-sizing: border-box;
+        }
+        .gate-input:focus { border-color: #AE8B96; }
+        .gate-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #C2A3AC;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+        .gate-btn:hover { background-color: #AE8B96; }
+        .gate-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+        .gate-error {
+            display: none;
+            margin-top: 14px;
+            padding: 12px;
+            border-radius: 12px;
+            background-color: #FFF4F5;
+            border: 1px solid #F1C4C9;
+            color: #B94A54;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        .gate-line-box {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px dashed #E0D4D8;
+            font-size: 0.85rem;
+            color: #8A737A;
+        }
+        .gate-line-btn {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 9px 18px;
+            background-color: #06C755;
+            color: #FFFFFF !important;
+            text-decoration: none;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* ================= 主預約畫面 ================= */
+        #mainApp {
+            display: none;
+            max-width: 820px;
+            margin: 0 auto;
+        }
+        .card-box {
+            background: #FFFFFF;
+            border-radius: 20px;
+            padding: 24px 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 24px rgba(174, 139, 150, 0.14);
+        }
+        .studio-title {
+            color: #AE8B96;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 6px;
+        }
+        .studio-sub {
+            text-align: center;
+            color: #8A737A;
+            font-size: 0.9rem;
+            margin-bottom: 18px;
+        }
+        .section-title {
+            color: #AE8B96;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .btn-theme {
+            background-color: #C2A3AC;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 12px;
+            padding: 12px;
+            font-weight: bold;
+            width: 100%;
+        }
+        .btn-theme:hover { background-color: #AE8B96; color: #FFFFFF; }
+        .btn-theme:disabled { opacity: 0.65; }
+
+        /* FullCalendar 風格微調 */
+        .fc .fc-toolbar-title { font-size: 1.15rem !important; color: #5C4E54; font-weight: bold; }
+        .fc .fc-button-primary {
+            background-color: #C2A3AC !important;
+            border-color: #C2A3AC !important;
+            border-radius: 8px !important;
+            font-size: 0.85rem !important;
+        }
+        .fc .fc-button-primary:hover { background-color: #AE8B96 !important; border-color: #AE8B96 !important; }
+        .fc-daygrid-event {
+            border-radius: 6px !important;
+            padding: 2px 4px !important;
+            font-size: 0.78rem !important;
+            cursor: pointer;
+            white-space: normal !important;
+        }
+        .fc-day-today { background-color: #FDF7F8 !important; }
+        .fc-daygrid-day.selected-day { background-color: #F3E4E8 !important; }
+
+        /* 時段按鈕 */
+        .slot-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .slot-btn {
+            flex: 1 1 110px;
+            max-width: 160px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1.5px solid #D9C4CB;
+            background: #FFFFFF;
+            color: #5C4E54;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .slot-btn:hover { border-color: #AE8B96; background-color: #FCF7F9; }
+        .slot-btn.active {
+            background-color: #C2A3AC;
+            border-color: #AE8B96;
+            color: #FFFFFF;
+        }
+        .slot-btn.booked {
+            background-color: #F5F2F3;
+            border-color: #E6DDE0;
+            color: #B2A4A9;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+
+        /* 訂金匯款資訊 */
+        .remittance-box {
+            background-color: #FAF4F6;
+            border: 1px solid #E8D7DC;
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 16px;
+            font-size: 0.92rem;
+            line-height: 1.7;
+        }
+        .remittance-box h6 {
+            color: #8A6B75;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .copy-acc-btn {
+            font-size: 0.78rem;
+            padding: 2px 8px;
+            border-radius: 8px;
+            border: 1px solid #C2A3AC;
+            background: #FFFFFF;
+            color: #8A6B75;
+            margin-left: 6px;
+            cursor: pointer;
+        }
+        .copy-acc-btn:hover { background: #C2A3AC; color: #FFFFFF; }
+
+        /* 查詢我的預約卡片 */
+        .my-booking-item {
+            border: 1px solid #E8D7DC;
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-top: 12px;
+            background: #FCFAFB;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .status-pill {
+            background-color: #C2A3AC;
+            color: #FFFFFF;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: bold;
+        }
+        .btn-cancel-booking {
+            border: 1px solid #D98A95;
+            color: #C45B6A;
+            background: #FFFFFF;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+        .btn-cancel-booking:hover { background: #C45B6A; color: #FFFFFF; }
+
+        /* 右下角已登入徽章 */
+        #regularUserBadge {
+            display: none;
+            position: fixed;
+            bottom: 14px;
+            right: 14px;
+            z-index: 9998;
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid #E0D4D8;
+            color: #5C4E54;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 0.84rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        #regularUserBadge button {
+            border: none;
+            background: none;
+            color: #AE8B96;
+            font-weight: bold;
+            cursor: pointer;
+            margin-left: 6px;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 576px) {
+            .card-box { padding: 18px 14px; }
+            .fc-daygrid-event { font-size: 0.7rem !important; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================= 熟客專屬登入鎖門頁 ================= -->
 <div id="regularGateOverlay">
     <div class="gate-card">
         <h3>✨ 熟客專屬預約系統</h3>
@@ -129,98 +308,503 @@
         <div class="gate-line-box">
             新客或熟客介紹的朋友，預約前請先私訊詢問
             <br>
-            <!-- ★ 請將下方網址換成工作室的官方 LINE 連結 -->
-            <a href="https://lin.ee/請換成你的官方LINE連結" target="_blank" class="gate-line-btn">💬 私訊官方 LINE 詢問</a>
+            <a href="https://line.me/R/ti/p/@713auxkr" target="_blank" class="gate-line-btn">💬 私訊官方 LINE 詢問</a>
         </div>
     </div>
 </div>
 
+<!-- ================= 主預約畫面 ================= -->
+<div id="mainApp">
+    <div class="card-box">
+        <h3 class="studio-title">💅 Lin Nail 居家工作室</h3>
+        <div class="studio-sub">
+            點選月曆上的日期或綠色「✨ 可預約」時段進行預約
+            <span id="vipBadgeWrap" style="display:none; margin-left: 6px;">
+                <span class="badge bg-success">👑 VIP 專屬禮遇</span>
+            </span>
+        </div>
+        <div id="calendar"></div>
+    </div>
+
+    <!-- 時段選擇與預約表單 -->
+    <div class="card-box" id="bookingSection">
+        <div class="section-title">
+            <span>📅 選擇時段與填寫資料</span>
+            <small id="selectedDateBadge" class="text-muted" style="font-size:0.85rem;">尚未選擇日期</small>
+        </div>
+
+        <div id="slotContainer" class="mb-3">
+            <div class="text-muted" style="font-size:0.9rem;">請先點擊上方月曆中的日期查看可預約時段。</div>
+        </div>
+
+        <hr style="border-color:#E8D7DC;">
+
+        <div class="row g-2 mb-3">
+            <div class="col-md-6 col-12">
+                <label class="form-label small fw-bold">預約姓名</label>
+                <input type="text" id="bookingName" class="form-control" readonly style="background-color:#FAF6F7;">
+            </div>
+            <div class="col-md-6 col-12">
+                <label class="form-label small fw-bold">聯絡電話</label>
+                <input type="tel" id="bookingPhone" class="form-control" readonly style="background-color:#FAF6F7;">
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label small fw-bold">預約部位／項目</label>
+            <select id="serviceType" class="form-select">
+                <option value="手部">手部</option>
+                <option value="足部">足部</option>
+                <option value="手部+足部">手部+足部</option>
+                <option value="手部延甲">手部延甲</option>
+                <option value="純卸甲">純卸甲</option>
+            </select>
+        </div>
+
+        <div class="remittance-box">
+            <h6>🏦 訂金匯款資訊</h6>
+            <div>台新銀行 (812)</div>
+            <div>
+                帳號：<b id="bankAccountText">2888-1006-8475-40</b>
+                <button type="button" class="copy-acc-btn" onclick="copyBankAccount()">複製帳號</button>
+            </div>
+            <div class="mt-2">
+                <div>🔸 預約延長訂金：$1000</div>
+                <div>🔸 預約本甲訂金：$500</div>
+            </div>
+            <div class="mt-2" style="color:#B05A3B; font-size:0.86rem;">
+                ⚠️ 預約三天內請匯款後通知。請於下方填寫帳號末5碼，或後續截圖通知老闆。
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label small fw-bold">匯款後5碼 (若尚未匯款可填寫"稍後")</label>
+            <input type="text" id="remittanceLast5" class="form-control" placeholder="例如：12345">
+        </div>
+
+        <button id="submitBookingBtn" class="btn-theme" onclick="submitBooking()">送出預約</button>
+    </div>
+
+    <!-- 查詢我的預約 -->
+    <div class="card-box">
+        <div class="section-title justify-content-center">
+            <span>🔍 查詢我的預約</span>
+        </div>
+        <div class="row g-2 align-items-center">
+            <div class="col-5">
+                <input type="text" id="searchName" class="form-control" placeholder="姓名">
+            </div>
+            <div class="col-5">
+                <input type="tel" id="searchPhone" class="form-control" placeholder="手機號碼">
+            </div>
+            <div class="col-2">
+                <button class="btn btn-outline-secondary w-100" onclick="searchMyBookings()" style="border-color:#C2A3AC; color:#8A6B75;">查詢</button>
+            </div>
+        </div>
+        <div id="myBookingsResult" class="mt-2"></div>
+    </div>
+</div>
+
+<!-- 右下角已登入身分提示 -->
 <div id="regularUserBadge">
     <span id="regularUserLabel"></span>
     <button onclick="logoutRegular()">切換帳號</button>
 </div>
 
 <script>
-    (function() {
-        const GATE_API_URL = "https://nail-booking-api-bx93.onrender.com";
-        const STORAGE_KEY = "nail_regular_auth";
+    const API_URL = "https://nail-booking-api-bx93.onrender.com";
+    const STORAGE_KEY = "nail_regular_auth";
 
-        function showGateError(msg) {
-            const box = document.getElementById("gateErrorBox");
-            box.innerText = msg;
-            box.style.display = "block";
+    let calendarInstance = null;
+    let cachedAllBookings = [];
+    let selectedDate = "";
+    let selectedTime = "";
+
+    function normalizePhone(raw) {
+        return (raw || "").replace(/\D/g, "");
+    }
+
+    function showGateError(msg) {
+        const box = document.getElementById("gateErrorBox");
+        box.innerText = msg;
+        box.style.display = "block";
+    }
+
+    // Enter 鍵直接登入
+    ["gateName", "gatePhone"].forEach(id => {
+        document.getElementById(id).addEventListener("keypress", function(e) {
+            if (e.key === "Enter") verifyRegularLogin();
+        });
+    });
+
+    // ================= 1. 熟客登入驗證 =================
+    async function verifyRegularLogin(silentName, silentPhone) {
+        const isSilent = Boolean(silentName && silentPhone);
+        const name = isSilent ? silentName : document.getElementById("gateName").value.trim();
+        const phone = isSilent ? silentPhone : document.getElementById("gatePhone").value.trim();
+        const btn = document.getElementById("gateSubmitBtn");
+        const errBox = document.getElementById("gateErrorBox");
+
+        if (!name || !phone) {
+            if (!isSilent) showGateError("請完整填寫姓名與手機號碼喔！");
+            return;
         }
 
-        function unlockPage(name, phone) {
-            document.getElementById("regularGateOverlay").style.display = "none";
-            const badge = document.getElementById("regularUserBadge");
-            document.getElementById("regularUserLabel").innerText = `👤 ${name}`;
-            badge.style.display = "block";
-            window.verifiedRegularUser = { user_name: name, user_phone: phone };
+        if (!isSilent) {
+            errBox.style.display = "none";
+            btn.disabled = true;
+            btn.innerText = "驗證中...";
         }
 
-        window.verifyRegularLogin = async function(silentName, silentPhone) {
-            const isSilent = Boolean(silentName && silentPhone);
-            const name = isSilent ? silentName : document.getElementById("gateName").value.trim();
-            const phone = isSilent ? silentPhone : document.getElementById("gatePhone").value.trim();
-            const btn = document.getElementById("gateSubmitBtn");
-            const errBox = document.getElementById("gateErrorBox");
+        try {
+            const res = await fetch(`${API_URL}/api/verify-regular`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ user_name: name, user_phone: phone })
+            });
+            const data = await res.json();
 
-            if (!name || !phone) {
-                if (!isSilent) showGateError("請完整填寫姓名與手機號碼喔！");
+            if (res.ok && data.allowed) {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({ name: data.user_name, phone: data.user_phone }));
+                unlockPage(data.user_name, data.user_phone, data.is_vip);
+            } else {
+                localStorage.removeItem(STORAGE_KEY);
+                if (!isSilent) showGateError(data.detail || "驗證未通過，請私訊官方 LINE 詢問。");
+            }
+        } catch (e) {
+            if (!isSilent) showGateError("伺服器喚醒中或連線失敗，請稍候幾秒再試一次。");
+        } finally {
+            if (!isSilent) {
+                btn.disabled = false;
+                btn.innerText = "登入預約系統";
+            }
+        }
+    }
+
+    function unlockPage(name, phone, isVip) {
+        document.getElementById("regularGateOverlay").style.display = "none";
+        document.getElementById("mainApp").style.display = "block";
+
+        document.getElementById("regularUserLabel").innerText = `👤 ${name}`;
+        document.getElementById("regularUserBadge").style.display = "block";
+
+        if (isVip) {
+            document.getElementById("vipBadgeWrap").style.display = "inline";
+        }
+
+        // 自動帶入預約表單與查詢欄
+        document.getElementById("bookingName").value = name;
+        document.getElementById("bookingPhone").value = phone;
+        document.getElementById("searchName").value = name;
+        document.getElementById("searchPhone").value = phone;
+
+        initCalendarAndData();
+    }
+
+    function logoutRegular() {
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+    }
+
+    // ================= 2. 載入月曆與資料 =================
+    async function initCalendarAndData() {
+        const calendarEl = document.getElementById("calendar");
+        if (!calendarInstance) {
+            calendarInstance = new FullCalendar.Calendar(calendarEl, {
+                initialView: "dayGridMonth",
+                locale: "zh-tw",
+                height: "auto",
+                displayEventTime: false,
+                headerToolbar: {
+                    left: "prev,next today",
+                    center: "title",
+                    right: ""
+                },
+                buttonText: { today: "今天" },
+                dateClick: function(info) {
+                    selectDate(info.dateStr, "");
+                },
+                eventClick: function(info) {
+                    const props = info.event.extendedProps;
+                    if (props && props.dateStr) {
+                        selectDate(props.dateStr, props.type === "OPEN" ? props.timeStr : "");
+                    }
+                }
+            });
+            calendarInstance.render();
+        }
+        await refreshAllData();
+    }
+
+    async function refreshAllData() {
+        try {
+            const res = await fetch(`${API_URL}/bookings`);
+            if (!res.ok) return;
+            cachedAllBookings = await res.json();
+            renderCalendarEvents(cachedAllBookings);
+            renderMyBookingsFromCache();
+        } catch (e) {
+            console.error("載入資料失敗:", e);
+        }
+    }
+
+    function renderCalendarEvents(bookings) {
+        if (!calendarInstance) return;
+        calendarInstance.removeAllEvents();
+
+        const fcEvents = [];
+        bookings.forEach(b => {
+            if (!b.start_time) return;
+            const parts = String(b.start_time).split("T");
+            const dateStr = parts[0];
+            const timeStr = parts[1] ? parts[1].slice(0, 5) : "";
+
+            if (b.user_name === "🏖️ 店休日") {
+                fcEvents.push({
+                    title: "🔒 🏖️ 店休日",
+                    start: dateStr,
+                    allDay: true,
+                    backgroundColor: "#BDBDBD",
+                    borderColor: "#BDBDBD",
+                    textColor: "#FFFFFF",
+                    extendedProps: { type: "DAYOFF", dateStr }
+                });
+            } else if (b.user_name === "✨ 可預約") {
+                fcEvents.push({
+                    title: `✨ ${timeStr} 可預約`,
+                    start: b.start_time,
+                    backgroundColor: "#E8F5E9",
+                    borderColor: "#81C784",
+                    textColor: "#2E7D32",
+                    extendedProps: { type: "OPEN", dateStr, timeStr }
+                });
+            } else if (b.id > 0 || b.user_name === "已被預約") {
+                fcEvents.push({
+                    title: "🚫 已被預約",
+                    start: b.start_time,
+                    backgroundColor: "#FFF0F2",
+                    borderColor: "#F5C6CB",
+                    textColor: "#C85A66",
+                    extendedProps: { type: "BOOKED", dateStr, timeStr }
+                });
+            }
+        });
+
+        calendarInstance.addEventSource(fcEvents);
+    }
+
+    // ================= 3. 點選日期與時段 =================
+    async function selectDate(dateStr, preselectTime) {
+        selectedDate = dateStr;
+        selectedTime = "";
+        document.getElementById("selectedDateBadge").innerText = `已選日期：${dateStr}`;
+
+        document.querySelectorAll(".fc-daygrid-day.selected-day").forEach(el => el.classList.remove("selected-day"));
+        const dayCell = document.querySelector(`.fc-daygrid-day[data-date="${dateStr}"]`);
+        if (dayCell) dayCell.classList.add("selected-day");
+
+        const container = document.getElementById("slotContainer");
+        container.innerHTML = `<div class="text-muted small">載入 ${dateStr} 時段中...</div>`;
+
+        try {
+            const res = await fetch(`${API_URL}/daily-schedule?date_str=${dateStr}`);
+            const data = await res.json();
+            const slots = data.slots || [];
+
+            if (slots.length === 0) {
+                container.innerHTML = `<div class="alert alert-light border text-muted mb-0 py-2 small">這一天目前沒有開放預約的時段（或為店休日）。</div>`;
                 return;
             }
 
-            if (!isSilent) {
-                errBox.style.display = "none";
-                btn.disabled = true;
-                btn.innerText = "驗證中...";
-            }
-
-            try {
-                const res = await fetch(`${GATE_API_URL}/api/verify-regular`, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ user_name: name, user_phone: phone })
-                });
-                const data = await res.json();
-
-                if (res.ok && data.allowed) {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify({ name: data.user_name, phone: data.user_phone }));
-                    unlockPage(data.user_name, data.user_phone);
+            let html = `<div class="slot-grid">`;
+            slots.forEach(slot => {
+                if (slot.status === "可預約") {
+                    const isActive = preselectTime === slot.time;
+                    if (isActive) selectedTime = slot.time;
+                    html += `<button type="button" class="slot-btn ${isActive ? 'active' : ''}" onclick="pickTimeSlot('${slot.time}', this)">✨ ${slot.time}</button>`;
                 } else {
-                    localStorage.removeItem(STORAGE_KEY);
-                    if (!isSilent) showGateError(data.detail || "驗證未通過，請私訊官方 LINE 詢問。");
+                    html += `<button type="button" class="slot-btn booked" disabled>${slot.time} 已約滿</button>`;
                 }
-            } catch (e) {
-                if (!isSilent) showGateError("伺服器喚醒中或連線失敗，請稍候幾秒再試一次。");
-            } finally {
-                if (!isSilent) {
-                    btn.disabled = false;
-                    btn.innerText = "登入預約系統";
-                }
-            }
-        };
+            });
+            html += `</div>`;
+            container.innerHTML = html;
 
-        window.logoutRegular = function() {
-            localStorage.removeItem(STORAGE_KEY);
-            location.reload();
-        };
-
-        // 下次開啟網頁自動靜默重驗（若被移出白名單或進黑名單仍會即時擋下）
-        window.addEventListener("DOMContentLoaded", function() {
-            const saved = localStorage.getItem(STORAGE_KEY);
-            if (saved) {
-                try {
-                    const parsed = JSON.parse(saved);
-                    if (parsed.name && parsed.phone) {
-                        document.getElementById("gateName").value = parsed.name;
-                        document.getElementById("gatePhone").value = parsed.phone;
-                        window.verifyRegularLogin(parsed.name, parsed.phone);
-                    }
-                } catch (e) {}
+            if (preselectTime) {
+                document.getElementById("bookingSection").scrollIntoView({ behavior: "smooth", block: "start" });
             }
+        } catch (e) {
+            container.innerHTML = `<div class="text-danger small">讀取時段失敗，請稍後再試。</div>`;
+        }
+    }
+
+    function pickTimeSlot(timeStr, btnEl) {
+        selectedTime = timeStr;
+        document.querySelectorAll(".slot-btn").forEach(b => b.classList.remove("active"));
+        btnEl.classList.add("active");
+        document.getElementById("selectedDateBadge").innerText = `已選時段：${selectedDate} ${selectedTime}`;
+    }
+
+    function copyBankAccount() {
+        const acc = "28881006847540";
+        navigator.clipboard.writeText(acc).then(() => {
+            Swal.fire({ title: "已複製銀行帳號", icon: "success", toast: true, position: "top-end", timer: 1500, showConfirmButton: false });
         });
-    })();
+    }
+
+    // ================= 4. 送出預約 =================
+    async function submitBooking() {
+        const name = document.getElementById("bookingName").value.trim();
+        const phone = document.getElementById("bookingPhone").value.trim();
+        const serviceType = document.getElementById("serviceType").value;
+        const last5 = document.getElementById("remittanceLast5").value.trim();
+
+        if (!selectedDate || !selectedTime) {
+            Swal.fire("請先選擇時段", "請先在上方月曆點選日期並選擇一個「✨ 可預約」的時間喔！", "warning");
+            return;
+        }
+        if (!last5) {
+            Swal.fire("請填寫匯款末5碼", "若尚未匯款，請填寫「稍後」即可送出預約。", "warning");
+            return;
+        }
+
+        const btn = document.getElementById("submitBookingBtn");
+        btn.disabled = true;
+        btn.innerText = "預約送出中...";
+
+        try {
+            const res = await fetch(`${API_URL}/bookings`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    user_name: name,
+                    user_phone: phone,
+                    service_type: serviceType,
+                    remittance_last_5: last5,
+                    start_time: `${selectedDate}T${selectedTime}:00`
+                })
+            });
+            const data = await res.json();
+
+            if (res.ok) {
+                await Swal.fire({
+                    title: "預約成功！",
+                    html: `時間：<b>${selectedDate} ${selectedTime}</b><br>部位：${serviceType}<br><small class="text-muted">提醒：請於三天內完成訂金匯款並通知老闆喔！</small>`,
+                    icon: "success"
+                });
+                document.getElementById("remittanceLast5").value = "";
+                selectedTime = "";
+                await refreshAllData();
+                await selectDate(selectedDate, "");
+            } else {
+                Swal.fire("無法預約", data.detail || "預約失敗，請重新整理後再試。", "error");
+                await refreshAllData();
+                await selectDate(selectedDate, "");
+            }
+        } catch (e) {
+            Swal.fire("連線錯誤", "無法連線至伺服器，請稍後再試。", "error");
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "送出預約";
+        }
+    }
+
+    // ================= 5. 查詢與取消預約 =================
+    async function searchMyBookings() {
+        await refreshAllData();
+    }
+
+    function formatDisplayTime(isoStr) {
+        const d = new Date(isoStr);
+        if (isNaN(d.getTime())) return isoStr;
+        const m = d.getMonth() + 1;
+        const day = d.getDate();
+        const hour = d.getHours();
+        const min = String(d.getMinutes()).padStart(2, "0");
+        const period = hour < 12 ? "上午" : "下午";
+        const h12 = String(hour % 12 === 0 ? 12 : hour % 12).padStart(2, "0");
+        return `${m}/${day} ${period}${h12}:${min}`;
+    }
+
+    function renderMyBookingsFromCache() {
+        const name = document.getElementById("searchName").value.trim().toLowerCase();
+        const phone = normalizePhone(document.getElementById("searchPhone").value);
+        const container = document.getElementById("myBookingsResult");
+
+        if (!name || !phone) {
+            container.innerHTML = "";
+            return;
+        }
+
+        const now = new Date();
+        const matched = cachedAllBookings
+            .filter(b =>
+                b.id > 0 &&
+                (b.user_name || "").trim().toLowerCase() === name &&
+                normalizePhone(b.user_phone) === phone &&
+                new Date(b.start_time) >= now
+            )
+            .sort((a, b) => new Date(a.start_time) - new Date(b.start_time));
+
+        if (matched.length === 0) {
+            container.innerHTML = `<div class="text-center text-muted small py-3">目前沒有未來的預約紀錄。</div>`;
+            return;
+        }
+
+        container.innerHTML = matched.map(b => `
+            <div class="my-booking-item">
+                <div>
+                    <div class="fw-bold">${b.service_name || "美甲預約"}</div>
+                    <div class="small">${formatDisplayTime(b.start_time)}</div>
+                    <div class="small text-muted">部位：${b.service_type || "-"} ｜ 後5碼：${b.remittance_last_5 || "-"}</div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="status-pill">已確認</span>
+                    <button class="btn-cancel-booking" onclick="cancelMyBooking(${b.id}, '${formatDisplayTime(b.start_time)}')">取消</button>
+                </div>
+            </div>
+        `).join("");
+    }
+
+    async function cancelMyBooking(bookingId, timeDisplay) {
+        const result = await Swal.fire({
+            title: "確定要取消預約嗎？",
+            html: `即將取消 <b>${timeDisplay}</b> 的預約。<br><small class="text-muted">取消後該時段將立即釋出。</small>`,
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "確定取消",
+            cancelButtonText: "先不要",
+            confirmButtonColor: "#C45B6A"
+        });
+        if (!result.isConfirmed) return;
+
+        try {
+            const res = await fetch(`${API_URL}/bookings/${bookingId}`, { method: "DELETE" });
+            if (res.ok) {
+                Swal.fire("已取消預約", "若已匯款訂金，請私訊官方 LINE 聯繫老闆處理退款。", "success");
+                await refreshAllData();
+                if (selectedDate) await selectDate(selectedDate, "");
+            } else {
+                Swal.fire("取消失敗", "找不到此預約紀錄，請重新整理。", "error");
+            }
+        } catch (e) {
+            Swal.fire("連線錯誤", "無法連線至伺服器，請稍後再試。", "error");
+        }
+    }
+
+    // ================= 6. 自動靜默驗證 =================
+    window.addEventListener("DOMContentLoaded", function() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+            try {
+                const parsed = JSON.parse(saved);
+                if (parsed.name && parsed.phone) {
+                    document.getElementById("gateName").value = parsed.name;
+                    document.getElementById("gatePhone").value = parsed.phone;
+                    verifyRegularLogin(parsed.name, parsed.phone);
+                }
+            } catch (e) {}
+        }
+    });
 </script>
-<!-- ================= 熟客專屬登入鎖門模組 END ================= -->
+</body>
+</html>
