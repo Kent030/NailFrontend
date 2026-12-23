@@ -3,212 +3,787 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>老闆專屬 - 營運管理後台</title>
+    <title>Lin Nail 居家工作室｜老闆營運管理後台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <style>
-        body { background-color: #F5EEF0; color: #5C4E54; font-family: '微軟正黑體', sans-serif; padding: 20px 10px; }
-        .container { max-width: 1000px; background: white; padding: 30px; border-radius: 20px; box-shadow: 0 8px 24px rgba(174, 139, 150, 0.15); margin: auto; }
-        h2 { color: #AE8B96; font-weight: bold; text-align: center; margin-bottom: 20px; }
-        .btn-primary { background-color: #C2A3AC; border: none; }
-        .btn-primary:hover { background-color: #B08E98; }
-        .btn-sync { background-color: #8A737A; color: white; font-weight: bold; }
-        .btn-sync:hover { background-color: #5C4E54; color: white; }
+        :root {
+            --rose-main: #B98C99;
+            --rose-deep: #946674;
+            --rose-dark: #744B58;
+            --rose-blush: #FBF4F6;
+            --gold-main: #C6A477;
+            --gold-deep: #9E7B4E;
+            --ink-main: #45373C;
+            --ink-muted: #87737B;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --card-border: rgba(255, 255, 255, 0.95);
+        }
 
-        table { margin-top: 20px; width: 100%; font-size: 0.95rem; }
-        th { background-color: #FCFAFB !important; color: #AE8B96 !important; }
+        * { box-sizing: border-box; }
 
-        #loginSection { max-width: 400px; margin: 100px auto; background: white; padding: 30px; border-radius: 20px; box-shadow: 0 8px 24px rgba(174, 139, 150, 0.15); text-align: center;}
-        #mainContent { display: none; }
+        html, body {
+            min-height: 100%;
+            overflow-x: hidden;
+        }
 
-        .nav-pills { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 10px; }
-        .nav-pills .nav-link { color: #8A737A; border-radius: 12px; margin-right: 10px; margin-bottom: 5px; white-space: nowrap; }
-        .nav-pills .nav-link.active { background-color: #C2A3AC; color: white; font-weight: bold;}
+        body {
+            background:
+                radial-gradient(ellipse at 10% 12%, rgba(243, 211, 222, 0.78) 0%, transparent 46%),
+                radial-gradient(ellipse at 92% 10%, rgba(246, 227, 205, 0.72) 0%, transparent 44%),
+                radial-gradient(ellipse at 86% 86%, rgba(235, 203, 216, 0.72) 0%, transparent 48%),
+                radial-gradient(ellipse at 12% 88%, rgba(248, 232, 220, 0.68) 0%, transparent 46%),
+                linear-gradient(155deg, #FCF7F8 0%, #F4E7EB 50%, #F8EFEA 100%);
+            background-attachment: fixed;
+            color: var(--ink-main);
+            font-family: 'Noto Sans TC', '微軟正黑體', -apple-system, BlinkMacSystemFont, sans-serif;
+            padding: 24px 12px 60px;
+            position: relative;
+        }
 
-        /* RWD 卡片式排版 */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* ================= 氛圍背景裝飾 ================= */
+        .ambient-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .ambient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.52;
+            animation: floatOrb 16s ease-in-out infinite alternate;
+        }
+        .orb-1 { width: 380px; height: 380px; background: radial-gradient(circle, #F1C5D3, transparent 70%); top: -110px; left: -110px; }
+        .orb-2 { width: 420px; height: 420px; background: radial-gradient(circle, #F3DDC1, transparent 70%); top: 30%; right: -130px; animation-delay: -5s; }
+        .orb-3 { width: 340px; height: 340px; background: radial-gradient(circle, #E5BDD0, transparent 70%); bottom: -90px; left: 6%; animation-delay: -9s; }
+
+        @keyframes floatOrb {
+            0%   { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(24px, 28px) scale(1.08); }
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .botanical-decor {
+            position: fixed;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.52;
+        }
+        .botanical-left { top: 6%; left: -10px; width: 240px; }
+        .botanical-right { bottom: 3%; right: -10px; width: 250px; }
+
+        /* ================= 老闆登入頁 ================= */
+        #loginSection {
+            position: relative;
+            z-index: 1;
+            max-width: 410px;
+            margin: 11vh auto 0;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            padding: 42px 32px 34px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.96);
+            box-shadow:
+                0 24px 58px rgba(148, 102, 116, 0.17),
+                0 6px 18px rgba(198, 164, 119, 0.12);
+            text-align: center;
+            animation: fadeUp 0.5s ease both;
+        }
+        #loginSection::before {
+            content: "";
+            position: absolute;
+            inset: 11px;
+            border-radius: 21px;
+            border: 1px solid rgba(198, 164, 119, 0.28);
+            pointer-events: none;
+        }
+        .login-emblem {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 58px; height: 58px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FCF3F6, #F1DFE5);
+            border: 1px solid rgba(198, 164, 119, 0.5);
+            color: var(--rose-deep);
+            margin-bottom: 14px;
+            box-shadow: 0 8px 20px rgba(185, 140, 153, 0.22);
+        }
+        .brand-en {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            letter-spacing: 0.24em;
+            font-size: 0.8rem;
+            color: var(--gold-deep);
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .login-title {
+            font-family: 'Noto Serif TC', serif;
+            color: var(--rose-deep);
+            font-weight: 700;
+            font-size: 1.48rem;
+            letter-spacing: 0.08em;
+            margin-bottom: 18px;
+        }
+
+        /* ================= 後台主容器 ================= */
+        #mainContent {
+            display: none;
+            position: relative;
+            z-index: 1;
+            max-width: 1080px;
+            margin: 0 auto;
+            animation: fadeUp 0.45s ease both;
+        }
+
+        .glass-panel {
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 28px;
+            padding: 28px 26px;
+            margin-bottom: 20px;
+            border: 1px solid var(--card-border);
+            box-shadow:
+                0 16px 40px rgba(148, 102, 116, 0.11),
+                0 3px 10px rgba(198, 164, 119, 0.08);
+        }
+
+        /* 頂部標題列 */
+        .admin-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding: 24px 28px;
+            background:
+                radial-gradient(circle at top right, rgba(244, 224, 202, 0.48), transparent 55%),
+                rgba(255, 255, 255, 0.88);
+            position: relative;
+            overflow: hidden;
+        }
+        .admin-header::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold-main), var(--rose-main), transparent);
+        }
+        .admin-title {
+            font-family: 'Noto Serif TC', serif;
+            color: var(--rose-deep);
+            font-weight: 700;
+            font-size: 1.55rem;
+            letter-spacing: 0.06em;
+            margin: 0;
+        }
+        .admin-header-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* KPI 數據卡片 */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        .kpi-card {
+            background: rgba(255, 255, 255, 0.84);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            border-radius: 22px;
+            padding: 18px 20px;
+            box-shadow: 0 10px 26px rgba(148, 102, 116, 0.09);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            transition: transform 0.2s ease;
+        }
+        .kpi-card:hover { transform: translateY(-2px); }
+        .kpi-label {
+            font-size: 0.82rem;
+            color: var(--ink-muted);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .kpi-value {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink-main);
+        }
+        .kpi-card.kpi-check { border-bottom: 3px solid #E2B355; }
+        .kpi-card.kpi-check .kpi-value { color: #B88322; }
+        .kpi-card.kpi-unpaid { border-bottom: 3px solid #D97A87; }
+        .kpi-card.kpi-unpaid .kpi-value { color: #B64E5C; }
+        .kpi-card.kpi-paid { border-bottom: 3px solid #76A982; }
+        .kpi-card.kpi-paid .kpi-value { color: #3D754A; }
+        .kpi-card.kpi-total { border-bottom: 3px solid var(--rose-main); }
+        .kpi-card.kpi-total .kpi-value { color: var(--rose-deep); }
+
+        /* 分頁導覽列 */
+        .nav-pills-wrap {
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid #EFE0E5;
+            border-radius: 18px;
+            padding: 6px;
+            margin-bottom: 22px;
+            overflow-x: auto;
+        }
+        .nav-pills {
+            flex-wrap: nowrap;
+            gap: 6px;
+        }
+        .nav-pills .nav-link {
+            color: var(--ink-muted);
+            border-radius: 13px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            padding: 10px 16px;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+        .nav-pills .nav-link:hover {
+            background: rgba(244, 229, 234, 0.65);
+            color: var(--rose-dark);
+        }
+        .nav-pills .nav-link.active {
+            background: linear-gradient(135deg, #C99FA9 0%, #A57584 100%);
+            color: #FFFFFF;
+            box-shadow: 0 6px 16px rgba(165, 117, 132, 0.3);
+        }
+
+        /* 按鈕與輸入框 */
+        .btn-theme {
+            background: linear-gradient(135deg, #C99FA9 0%, #A57584 100%);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 13px;
+            font-weight: 700;
+            padding: 10px 18px;
+            box-shadow: 0 6px 16px rgba(165, 117, 132, 0.28);
+            transition: all 0.2s ease;
+        }
+        .btn-theme:hover {
+            background: linear-gradient(135deg, #BF939F 0%, #966876 100%);
+            color: #FFFFFF;
+            transform: translateY(-1px);
+        }
+        .btn-sync {
+            background: linear-gradient(135deg, #977B84, #745B64);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 999px;
+            font-weight: 700;
+            padding: 8px 16px;
+            font-size: 0.86rem;
+            box-shadow: 0 4px 12px rgba(116, 91, 100, 0.24);
+            transition: all 0.2s ease;
+        }
+        .btn-sync:hover { background: linear-gradient(135deg, #836770, #5E474F); color: #FFFFFF; transform: translateY(-1px); }
+
+        .btn-soft {
+            background: #FAF2F5;
+            border: 1px solid #E5CFD7;
+            color: var(--rose-deep);
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.84rem;
+            padding: 7px 15px;
+            transition: all 0.2s ease;
+        }
+        .btn-soft:hover { background: #F2E2E8; color: var(--rose-dark); }
+
+        .chic-input {
+            border: 1.5px solid #EADCE1;
+            border-radius: 13px;
+            padding: 10px 14px;
+            font-size: 0.94rem;
+            color: var(--ink-main);
+            background: #FFFFFF;
+        }
+        .chic-input:focus {
+            border-color: var(--rose-main);
+            box-shadow: 0 0 0 4px rgba(185, 140, 153, 0.15);
+            outline: none;
+        }
+
+        /* 提示條與新增表單盒 */
+        .info-banner {
+            background: linear-gradient(135deg, #FDF8FA, #FAF4EE);
+            border: 1px solid #EFE0E5;
+            border-left: 4px solid var(--gold-main);
+            color: var(--ink-muted);
+            border-radius: 14px;
+            padding: 12px 16px;
+            font-size: 0.88rem;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+        .info-banner.danger-banner {
+            background: #FFF6F7;
+            border-color: #F4CFD5;
+            border-left-color: #D26574;
+            color: #9A424E;
+        }
+
+        .action-box {
+            background: rgba(252, 248, 249, 0.9);
+            border: 1px solid #EDE0E5;
+            border-radius: 18px;
+            padding: 16px 18px;
+            margin-bottom: 18px;
+        }
+        .action-box.danger-box {
+            background: #FFF8F9;
+            border-color: #F2CCD2;
+        }
+        .action-box-title {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: var(--rose-deep);
+            margin-bottom: 12px;
+        }
+
+        /* 對帳狀態篩選晶片 */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .filter-chip {
+            border: 1px solid #E6D3DA;
+            background: #FFFFFF;
+            color: var(--ink-muted);
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .filter-chip:hover { border-color: var(--rose-main); color: var(--rose-dark); }
+        .filter-chip.active {
+            background: var(--rose-deep);
+            border-color: var(--rose-deep);
+            color: #FFFFFF;
+        }
+
+        /* 精緻表格 */
+        .chic-table-wrap {
+            border: 1px solid #EFE1E6;
+            border-radius: 18px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.82);
+        }
+        .chic-table {
+            width: 100%;
+            margin: 0;
+            font-size: 0.93rem;
+            border-collapse: collapse;
+        }
+        .chic-table thead th {
+            background: linear-gradient(180deg, #FCF6F8, #F7ECF0);
+            color: var(--rose-deep);
+            font-weight: 700;
+            padding: 13px 12px;
+            border-bottom: 1px solid #EDE0E5;
+            white-space: nowrap;
+        }
+        .chic-table tbody td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #F5EAEF;
+            vertical-align: middle;
+        }
+        .chic-table tbody tr:last-child td { border-bottom: none; }
+        .chic-table tbody tr:hover { background-color: #FDF7F9; }
+
+        /* 狀態徽章 */
+        .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .pill-paid   { background: #E9F6EC; color: #2E6F3C; border: 1px solid #BFE1C6; }
+        .pill-check  { background: #FFF7E4; color: #9A6C17; border: 1px solid #F1D79B; }
+        .pill-unpaid { background: #FCECEF; color: #B44858; border: 1px solid #F0C0C8; }
+        .pill-book   { background: #F0EDF9; color: #5E4A98; border: 1px solid #D7CFF0; }
+        .pill-vip    { background: linear-gradient(135deg, #DFBE88, #B58C52); color: #FFFFFF; }
+
+        .status-select {
+            border: 1.5px solid #E5D2D8;
+            border-radius: 10px;
+            padding: 6px 10px;
+            font-size: 0.86rem;
+            color: var(--ink-main);
+            background-color: #FFFFFF;
+            cursor: pointer;
+        }
+        .status-select:focus {
+            border-color: var(--rose-main);
+            box-shadow: 0 0 0 3px rgba(185, 140, 153, 0.16);
+        }
+
+        /* ================= 手機版高質感卡片排版 ================= */
+        @media (max-width: 992px) {
+            .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+            .botanical-decor { opacity: 0.2; width: 160px; }
+        }
+
         @media (max-width: 768px) {
-            .container { padding: 15px; }
-            h2 { font-size: 1.3rem; }
+            body { padding: 14px 10px 50px; }
+            .glass-panel { padding: 18px 14px; border-radius: 22px; }
+            .admin-header { padding: 18px 16px; }
+            .admin-title { font-size: 1.28rem; }
+            .kpi-card { padding: 14px 15px; border-radius: 18px; }
+            .kpi-value { font-size: 1.65rem; }
 
-            .table-responsive table, .table-responsive thead, .table-responsive tbody, .table-responsive th, .table-responsive td, .table-responsive tr { display: block; }
-            .table-responsive thead tr { position: absolute; top: -9999px; left: -9999px; }
-            .table-responsive tr { border: 1px solid #E0D4D8; border-radius: 10px; margin-bottom: 15px; background-color: white; padding: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-            .table-responsive td { border: none; border-bottom: 1px solid #F5EEF0; position: relative; padding-left: 45%; text-align: left !important; min-height: 40px; display: flex; align-items: center; word-break: break-all; }
-            .table-responsive td:last-child { border-bottom: 0; }
-            .table-responsive td:before { position: absolute; top: 50%; left: 10px; transform: translateY(-50%); width: 40%; white-space: nowrap; font-weight: bold; color: #8A737A; font-size: 0.9rem; }
-
-            #adminBookingList td:nth-of-type(1):before { content: "預約時段"; }
-            #adminBookingList td:nth-of-type(2):before { content: "客戶資料"; }
-            #adminBookingList td:nth-of-type(3):before { content: "部位/末5碼"; }
-            #adminBookingList td:nth-of-type(4):before { content: "狀態/倒數"; }
-            #adminBookingList td:nth-of-type(5):before { content: "老闆操作"; }
-
-            #regularList td:nth-of-type(1):before { content: "熟客姓名"; }
-            #regularList td:nth-of-type(2):before { content: "綁定電話"; }
-            #regularList td:nth-of-type(3):before { content: "加入日期"; }
-            #regularList td:nth-of-type(4):before { content: "操作"; }
-
-            #vipList td:nth-of-type(1):before { content: "姓名"; }
-            #vipList td:nth-of-type(2):before { content: "聯絡電話"; }
-            #vipList td:nth-of-type(3):before { content: "狀態"; }
-            #vipList td:nth-of-type(4):before { content: "操作"; }
-
-            #logList td:nth-of-type(1):before { content: "動作時間"; }
-            #logList td:nth-of-type(2):before { content: "事件類型"; }
-            #logList td:nth-of-type(3):before { content: "客戶資料"; }
-            #logList td:nth-of-type(4):before { content: "目標時段/詳情"; }
-
-            #blacklistList td:nth-of-type(1):before { content: "姓名"; }
-            #blacklistList td:nth-of-type(2):before { content: "聯絡電話"; }
-            #blacklistList td:nth-of-type(3):before { content: "加入原因"; }
-            #blacklistList td:nth-of-type(4):before { content: "操作"; }
-
-            .form-select-sm { font-size: 1rem; padding: 8px 10px; width: 100% !important; margin-top: 5px; }
-            .btn-sm { font-size: 0.95rem; padding: 8px 15px; }
+            .chic-table-wrap { border: none; background: transparent; overflow: visible; }
+            .chic-table, .chic-table thead, .chic-table tbody, .chic-table tr, .chic-table td { display: block; width: 100%; }
+            .chic-table thead { display: none; }
+            .chic-table tbody tr {
+                background: rgba(255, 255, 255, 0.94);
+                border: 1px solid #ECDCE2;
+                border-radius: 18px;
+                padding: 12px 14px;
+                margin-bottom: 12px;
+                box-shadow: 0 6px 18px rgba(148, 102, 116, 0.08);
+            }
+            .chic-table tbody td {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 10px;
+                padding: 8px 2px;
+                border-bottom: 1px dashed #F2E5EA;
+                text-align: right !important;
+                word-break: break-word;
+            }
+            .chic-table tbody td:last-child { border-bottom: none; padding-bottom: 2px; }
+            .chic-table tbody td::before {
+                content: attr(data-label);
+                font-weight: 700;
+                color: var(--ink-muted);
+                font-size: 0.84rem;
+                text-align: left;
+                flex-shrink: 0;
+            }
+            .chic-table tbody td.empty-cell {
+                display: block;
+                text-align: center !important;
+                padding: 24px 8px;
+            }
+            .chic-table tbody td.empty-cell::before { display: none; }
+            .status-select { width: auto; min-width: 130px; }
         }
     </style>
 </head>
 <body>
 
-<div id="loginSection">
-    <h3 style="color: #AE8B96; font-weight: bold; margin-bottom: 20px;">🔒 營運管理後台</h3>
-    <input type="password" id="bossPwd" class="form-control mb-3" placeholder="請輸入密碼">
-    <button class="btn btn-primary w-100" onclick="login()">登入</button>
+<!-- ================= 氛圍背景層 ================= -->
+<div class="ambient-layer" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+
+    <svg class="botanical-decor botanical-left" viewBox="0 0 240 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 405C36 330 48 250 112 165C148 117 184 78 216 24" stroke="#C6A477" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M55 292C25 270 14 238 22 204C54 214 75 245 55 292Z" stroke="#C49BA8" stroke-width="1.2" fill="rgba(239,224,229,0.34)"/>
+        <path d="M77 224C112 222 142 202 156 174C122 166 90 185 77 224Z" stroke="#C6A477" stroke-width="1.2" fill="rgba(244,234,224,0.34)"/>
+        <path d="M114 162C90 135 88 98 104 68C131 85 138 124 114 162Z" stroke="#C49BA8" stroke-width="1.2" fill="rgba(239,224,229,0.3)"/>
+    </svg>
+
+    <svg class="botanical-decor botanical-right" viewBox="0 0 250 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M235 410C208 326 190 252 128 168C94 122 60 80 28 22" stroke="#C49BA8" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M192 296C222 272 234 240 224 206C192 216 172 248 192 296Z" stroke="#C6A477" stroke-width="1.2" fill="rgba(244,234,224,0.34)"/>
+        <path d="M166 226C130 226 98 206 84 176C118 168 152 186 166 226Z" stroke="#C49BA8" stroke-width="1.2" fill="rgba(239,224,229,0.34)"/>
+        <path d="M126 162C150 132 152 96 136 66C108 84 102 124 126 162Z" stroke="#C6A477" stroke-width="1.2" fill="rgba(244,234,224,0.3)"/>
+    </svg>
 </div>
 
-<div class="container" id="mainContent">
+<!-- ================= 老闆登入畫面 ================= -->
+<div id="loginSection">
+    <div class="login-emblem">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+    </div>
+    <div class="brand-en">Lin Nail • Admin Console</div>
+    <h3 class="login-title">老闆專屬管理後台</h3>
+    <input type="password" id="bossPwd" class="form-control chic-input mb-3 text-center" placeholder="請輸入管理密碼">
+    <button id="loginBtn" class="btn btn-theme w-100" onclick="login()">登入後台</button>
+</div>
 
-    <ul class="nav nav-pills mb-4 justify-content-start justify-content-md-center" id="pills-tab" role="tablist">
-        <li class="nav-item" role="presentation">
-            <button class="nav-link active" id="pills-booking-tab" data-bs-toggle="pill" data-bs-target="#pills-booking" type="button" role="tab" onclick="loadAdminBookings()">📅 對帳管理</button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="pills-regular-tab" data-bs-toggle="pill" data-bs-target="#pills-regular" type="button" role="tab" onclick="loadRegulars()">🔑 熟客白名單</button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="pills-log-tab" data-bs-toggle="pill" data-bs-target="#pills-log" type="button" role="tab" onclick="loadLogs()">📝 操作日誌</button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="pills-vip-tab" data-bs-toggle="pill" data-bs-target="#pills-vip" type="button" role="tab" onclick="loadVips()">👑 VIP 名單</button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="pills-blacklist-tab" data-bs-toggle="pill" data-bs-target="#pills-blacklist" type="button" role="tab" onclick="loadBlacklist()">🚫 黑名單</button>
-        </li>
-    </ul>
+<!-- ================= 後台主畫面 ================= -->
+<div id="mainContent">
 
-    <div class="tab-content" id="pills-tabContent">
+    <!-- 頂部品牌列 -->
+    <div class="glass-panel admin-header">
+        <div>
+            <div class="brand-en">Lin Nail Private Studio</div>
+            <h2 class="admin-title">營運管理中心</h2>
+        </div>
+        <div class="admin-header-actions">
+            <button class="btn btn-soft" onclick="refreshCurrentTab()">🔄 重新整理</button>
+            <button class="btn btn-soft" onclick="logoutBoss()">登出</button>
+        </div>
+    </div>
 
-        <!-- ================= 對帳管理 ================= -->
-        <div class="tab-pane fade show active" id="pills-booking" role="tabpanel">
-            <div class="alert alert-info" style="background-color: #FCFAFB; border-color: #E0D4D8; color: #8A737A; font-size: 0.9rem;">
-                💡 <b>自動守門員</b>：狀態為「⏳ 待匯款」且建立超過 72 小時的單，系統會自動取消。客人在預約時有填寫數字末五碼會自動設為「👀 待對帳」。
-            </div>
-            <div class="table-responsive">
-                <table class="table table-hover align-middle text-center m-0">
-                    <thead><tr><th>預約時段</th><th>客戶資料</th><th>部位 / 末5碼</th><th>狀態 / 倒數</th><th>操作</th></tr></thead>
-                    <tbody id="adminBookingList"></tbody>
-                </table>
-            </div>
+    <!-- KPI 數據摘要卡片 -->
+    <div class="kpi-grid">
+        <div class="kpi-card kpi-total">
+            <span class="kpi-label">📅 未來待服務預約 <span>TOTAL</span></span>
+            <span class="kpi-value" id="kpiTotal">0</span>
+        </div>
+        <div class="kpi-card kpi-check">
+            <span class="kpi-label">👀 待對帳訂單 <span>CHECK</span></span>
+            <span class="kpi-value" id="kpiCheck">0</span>
+        </div>
+        <div class="kpi-card kpi-unpaid">
+            <span class="kpi-label">⏳ 待匯款訂單 <span>UNPAID</span></span>
+            <span class="kpi-value" id="kpiUnpaid">0</span>
+        </div>
+        <div class="kpi-card kpi-paid">
+            <span class="kpi-label">✅ 已完成匯款 <span>PAID</span></span>
+            <span class="kpi-value" id="kpiPaid">0</span>
+        </div>
+    </div>
+
+    <!-- 主內容毛玻璃面板 -->
+    <div class="glass-panel">
+
+        <!-- 分頁選單 -->
+        <div class="nav-pills-wrap">
+            <ul class="nav nav-pills justify-content-start justify-content-md-center" id="pills-tab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="pills-booking-tab" data-bs-toggle="pill" data-bs-target="#pills-booking" type="button" role="tab" onclick="switchTab('booking')">📅 對帳管理</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="pills-regular-tab" data-bs-toggle="pill" data-bs-target="#pills-regular" type="button" role="tab" onclick="switchTab('regular')">🔑 熟客白名單</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="pills-log-tab" data-bs-toggle="pill" data-bs-target="#pills-log" type="button" role="tab" onclick="switchTab('log')">📝 操作日誌</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="pills-vip-tab" data-bs-toggle="pill" data-bs-target="#pills-vip" type="button" role="tab" onclick="switchTab('vip')">👑 VIP 名單</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="pills-blacklist-tab" data-bs-toggle="pill" data-bs-target="#pills-blacklist" type="button" role="tab" onclick="switchTab('blacklist')">🚫 黑名單</button>
+                </li>
+            </ul>
         </div>
 
-        <!-- ================= 熟客白名單 ================= -->
-        <div class="tab-pane fade" id="pills-regular" role="tabpanel">
-            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-                <h5 class="mb-0" style="color: #AE8B96; font-weight: bold;">🔑 熟客白名單 <small id="regularCount" class="text-muted fs-6"></small></h5>
-                <button class="btn btn-sync btn-sm" onclick="syncRegulars()">✨ 一鍵匯入舊客 (日曆/紀錄)</button>
-            </div>
-            <div class="alert alert-light border" style="border-color: #E0D4D8 !important; color: #8A737A; font-size: 0.9rem;">
-                🔐 只有在名單內的客人才能登入預約網站。新客或熟客介紹的朋友私訊官方 LINE 經同意後，直接從下方開通即可。
-            </div>
-            <div class="card mb-3" style="border-color: #E0D4D8;">
-                <div class="card-body p-3">
-                    <h6 class="card-title mb-2" style="color: #8A737A;">開通新熟客</h6>
-                    <div class="row g-2">
-                        <div class="col-md-5 col-12"><input type="text" id="regName" class="form-control" placeholder="客人姓名 (必填)"></div>
-                        <div class="col-md-5 col-12"><input type="tel" id="regPhone" class="form-control" placeholder="手機號碼 (可留空，首次登入自動綁定)"></div>
-                        <div class="col-md-2 col-12"><button class="btn btn-primary w-100" onclick="addRegular()">開通</button></div>
-                    </div>
+        <div class="tab-content" id="pills-tabContent">
+
+            <!-- ================= 對帳管理 ================= -->
+            <div class="tab-pane fade show active" id="pills-booking" role="tabpanel">
+                <div class="info-banner">
+                    💡 <b>自動守門員</b>：狀態為「⏳ 待匯款」且建立超過 72 小時的預約，系統會自動取消並釋出日曆時段；客人填寫數字末五碼會自動歸類至「👀 待對帳」。
+                </div>
+
+                <div class="filter-bar">
+                    <button class="filter-chip active" onclick="setBookingFilter('ALL', this)">全部預約</button>
+                    <button class="filter-chip" onclick="setBookingFilter('待對帳', this)">👀 待對帳</button>
+                    <button class="filter-chip" onclick="setBookingFilter('待匯款', this)">⏳ 待匯款</button>
+                    <button class="filter-chip" onclick="setBookingFilter('已匯款', this)">✅ 已匯款</button>
+                </div>
+
+                <div class="chic-table-wrap">
+                    <table class="chic-table text-center">
+                        <thead>
+                            <tr>
+                                <th>預約時段</th>
+                                <th>客戶資料</th>
+                                <th>部位 / 末5碼</th>
+                                <th>狀態 / 倒數</th>
+                                <th>切換狀態</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminBookingList"></tbody>
+                    </table>
                 </div>
             </div>
-            <input type="text" id="regSearch" class="form-control mb-2" placeholder="🔍 搜尋熟客姓名或電話..." oninput="filterRegulars()">
-            <div class="table-responsive">
-                <table class="table table-hover align-middle text-center m-0">
-                    <thead><tr><th>熟客姓名</th><th>綁定電話</th><th>加入日期</th><th>操作</th></tr></thead>
-                    <tbody id="regularList"></tbody>
-                </table>
-            </div>
-        </div>
 
-        <!-- ================= 操作日誌 ================= -->
-        <div class="tab-pane fade" id="pills-log" role="tabpanel">
-            <div class="alert alert-secondary" style="font-size: 0.9rem;">
-                👀 這裡會記錄客人「成功預約」、「手動取消」、「逾期取消」以及「拒絕預約」的紀錄，方便核對訂金退款。
-            </div>
-            <div class="table-responsive">
-                <table class="table table-hover align-middle text-center m-0">
-                    <thead><tr><th>動作時間</th><th>事件類型</th><th>客戶資料</th><th>目標時段/詳情</th></tr></thead>
-                    <tbody id="logList"></tbody>
-                </table>
-            </div>
-        </div>
+            <!-- ================= 熟客白名單 ================= -->
+            <div class="tab-pane fade" id="pills-regular" role="tabpanel">
+                <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                    <h5 class="mb-0" style="font-family:'Noto Serif TC',serif; color:var(--rose-deep); font-weight:700;">
+                        🔑 熟客白名單 <small id="regularCount" class="text-muted fs-6 fw-normal"></small>
+                    </h5>
+                    <button class="btn btn-sync" onclick="syncRegulars()">✨ 一鍵匯入並整理舊客</button>
+                </div>
 
-        <!-- ================= VIP 管理 ================= -->
-        <div class="tab-pane fade" id="pills-vip" role="tabpanel">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <h5 class="mb-0" style="color: #AE8B96; font-weight: bold;">👑 VIP 名單</h5>
-                <button class="btn btn-sync btn-sm" onclick="syncVips()">✨ 自動同步</button>
-            </div>
-            <div class="card mb-4" style="border-color: #E0D4D8;">
-                <div class="card-body p-3">
-                    <h6 class="card-title mb-2" style="color: #8A737A;">新增 VIP</h6>
+                <div class="info-banner">
+                    🔐 只有在名單內的客人才能登入預約網站。支援用 <b>/</b> 設定多個名字（例如：<code>除毛師/林小美</code>）；尚未綁定電話的舊客會在首次登入時自動鎖定手機號碼。
+                </div>
+
+                <div class="action-box">
+                    <div class="action-box-title">開通新熟客</div>
                     <div class="row g-2">
-                        <div class="col-md-5 col-12"><input type="text" id="newName" class="form-control" placeholder="姓名 (必填)"></div>
-                        <div class="col-md-5 col-12"><input type="tel" id="newPhone" class="form-control" placeholder="電話 (可空白)"></div>
-                        <div class="col-md-2 col-12"><button class="btn btn-primary w-100" onclick="addVip()">新增</button></div>
+                        <div class="col-md-5 col-12"><input type="text" id="regName" class="form-control chic-input" placeholder="客人姓名 (必填，可用 / 設別名)"></div>
+                        <div class="col-md-5 col-12"><input type="tel" id="regPhone" class="form-control chic-input" placeholder="手機號碼 (可留空，首次登入自動綁定)"></div>
+                        <div class="col-md-2 col-12"><button class="btn btn-theme w-100" onclick="addRegular()">開通</button></div>
                     </div>
                 </div>
-            </div>
-            <div class="table-responsive">
-                <table class="table table-hover align-middle text-center m-0">
-                    <thead><tr><th>姓名</th><th>聯絡電話</th><th>狀態</th><th>操作</th></tr></thead>
-                    <tbody id="vipList"></tbody>
-                </table>
-            </div>
-        </div>
 
-        <!-- ================= 黑名單管理 ================= -->
-        <div class="tab-pane fade" id="pills-blacklist" role="tabpanel">
-            <div class="alert alert-danger" style="font-size: 0.9rem;">
-                🚫 加入黑名單的客人，即使原本在熟客白名單內，也會被系統優先擋下。
-            </div>
-            <div class="card mb-4" style="border-color: #d9534f;">
-                <div class="card-body p-3">
-                    <h6 class="card-title mb-2 text-danger">封鎖問題客人</h6>
-                    <div class="row g-2">
-                        <div class="col-md-3 col-12"><input type="text" id="blName" class="form-control" placeholder="姓名"></div>
-                        <div class="col-md-4 col-12"><input type="tel" id="blPhone" class="form-control" placeholder="聯絡電話"></div>
-                        <div class="col-md-3 col-12"><input type="text" id="blReason" class="form-control" placeholder="封鎖原因 (例:多次爽約)"></div>
-                        <div class="col-md-2 col-12"><button class="btn btn-danger w-100" onclick="addBlacklist()">封鎖</button></div>
-                    </div>
-                    <small class="text-muted mt-2 d-block">💡 姓名或電話，只要填寫其中一項系統就能自動攔截！</small>
+                <input type="text" id="regSearch" class="form-control chic-input mb-3" placeholder="🔍 搜尋熟客姓名或手機號碼..." oninput="filterRegulars()">
+
+                <div class="chic-table-wrap">
+                    <table class="chic-table text-center">
+                        <thead>
+                            <tr>
+                                <th>熟客姓名</th>
+                                <th>綁定手機</th>
+                                <th>加入日期</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="regularList"></tbody>
+                    </table>
                 </div>
             </div>
-            <div class="table-responsive">
-                <table class="table table-hover align-middle text-center m-0">
-                    <thead><tr><th>姓名</th><th>聯絡電話</th><th>加入原因</th><th>操作</th></tr></thead>
-                    <tbody id="blacklistList"></tbody>
-                </table>
-            </div>
-        </div>
 
+            <!-- ================= 操作日誌 ================= -->
+            <div class="tab-pane fade" id="pills-log" role="tabpanel">
+                <div class="info-banner">
+                    👀 完整記錄客人「成功預約」、「手動取消」、「逾期取消」與「黑名單／陌生客攔截」，方便核對訂金退款與追蹤異常。
+                </div>
+                <div class="chic-table-wrap">
+                    <table class="chic-table text-center">
+                        <thead>
+                            <tr>
+                                <th>動作時間</th>
+                                <th>事件類型</th>
+                                <th>客戶資料</th>
+                                <th>目標時段 / 詳情</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logList"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ================= VIP 管理 ================= -->
+            <div class="tab-pane fade" id="pills-vip" role="tabpanel">
+                <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                    <h5 class="mb-0" style="font-family:'Noto Serif TC',serif; color:var(--rose-deep); font-weight:700;">👑 VIP 專屬名單</h5>
+                    <button class="btn btn-sync" onclick="syncVips()">✨ 從日曆同步 VIP</button>
+                </div>
+
+                <div class="action-box">
+                    <div class="action-box-title">新增 VIP（會同步加入熟客白名單）</div>
+                    <div class="row g-2">
+                        <div class="col-md-5 col-12"><input type="text" id="newName" class="form-control chic-input" placeholder="姓名 (必填)"></div>
+                        <div class="col-md-5 col-12"><input type="tel" id="newPhone" class="form-control chic-input" placeholder="電話 (可空白)"></div>
+                        <div class="col-md-2 col-12"><button class="btn btn-theme w-100" onclick="addVip()">新增</button></div>
+                    </div>
+                </div>
+
+                <div class="chic-table-wrap">
+                    <table class="chic-table text-center">
+                        <thead>
+                            <tr>
+                                <th>姓名</th>
+                                <th>聯絡電話</th>
+                                <th>身分</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vipList"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ================= 黑名單管理 ================= -->
+            <div class="tab-pane fade" id="pills-blacklist" role="tabpanel">
+                <div class="info-banner danger-banner">
+                    🚫 加入黑名單的客人，即使原本在熟客白名單內，系統在登入與預約時都會優先攔截並記錄至日誌。
+                </div>
+
+                <div class="action-box danger-box">
+                    <div class="action-box-title text-danger">封鎖問題客人</div>
+                    <div class="row g-2">
+                        <div class="col-md-3 col-12"><input type="text" id="blName" class="form-control chic-input" placeholder="姓名"></div>
+                        <div class="col-md-4 col-12"><input type="tel" id="blPhone" class="form-control chic-input" placeholder="聯絡電話 (可留空)"></div>
+                        <div class="col-md-3 col-12"><input type="text" id="blReason" class="form-control chic-input" placeholder="封鎖原因 (例:多次爽約)"></div>
+                        <div class="col-md-2 col-12"><button class="btn btn-danger w-100" style="border-radius:13px; padding:10px; font-weight:700;" onclick="addBlacklist()">封鎖</button></div>
+                    </div>
+                    <small class="text-muted mt-2 d-block">💡 姓名或電話只要填寫其中一項即可攔截。</small>
+                </div>
+
+                <div class="chic-table-wrap">
+                    <table class="chic-table text-center">
+                        <thead>
+                            <tr>
+                                <th>姓名</th>
+                                <th>聯絡電話</th>
+                                <th>封鎖原因</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="blacklistList"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
     </div>
 </div>
 
 <script>
     const API_URL = "https://nail-booking-api-bx93.onrender.com";
     let currentPwd = "";
+    let activeTab = "booking";
+    let bookingFilter = "ALL";
+    let allBookingsCache = [];
     let allRegularsCache = [];
+    let allVipsCache = [];
+
+    function escapeHtml(str) {
+        return String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
 
     document.getElementById("bossPwd").addEventListener("keypress", function(event) {
         if (event.key === "Enter") login();
@@ -217,51 +792,136 @@
     async function login() {
         const pwd = document.getElementById("bossPwd").value;
         if (!pwd) return;
+        const btn = document.getElementById("loginBtn");
+        btn.disabled = true;
+        btn.innerText = "驗證中...";
         try {
-            const res = await fetch(`${API_URL}/api/admin/bookings?pwd=${pwd}`);
+            const res = await fetch(`${API_URL}/api/admin/bookings?pwd=${encodeURIComponent(pwd)}`);
             if (res.ok) {
                 currentPwd = pwd;
                 document.getElementById("loginSection").style.display = "none";
                 document.getElementById("mainContent").style.display = "block";
-                renderAdminBookings(await res.json());
-            } else Swal.fire("錯誤", "密碼錯誤！", "error");
-        } catch (e) { Swal.fire("錯誤", "無法連線至伺服器", "error"); }
+                allBookingsCache = await res.json();
+                updateKpiCards();
+                renderAdminBookings();
+            } else {
+                Swal.fire({ title: "密碼錯誤", text: "請確認老闆管理密碼後再試。", icon: "error", confirmButtonColor: "#B98C99" });
+            }
+        } catch (e) {
+            Swal.fire({ title: "連線失敗", text: "伺服器可能正在喚醒中，請稍候幾秒再試。", icon: "error", confirmButtonColor: "#B98C99" });
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "登入後台";
+        }
     }
 
-    // --- 對帳管理 ---
+    function logoutBoss() {
+        currentPwd = "";
+        document.getElementById("bossPwd").value = "";
+        document.getElementById("mainContent").style.display = "none";
+        document.getElementById("loginSection").style.display = "block";
+    }
+
+    function switchTab(tabName) {
+        activeTab = tabName;
+        refreshCurrentTab();
+    }
+
+    function refreshCurrentTab() {
+        if (activeTab === "booking") loadAdminBookings();
+        else if (activeTab === "regular") loadRegulars();
+        else if (activeTab === "log") loadLogs();
+        else if (activeTab === "vip") loadVips();
+        else if (activeTab === "blacklist") loadBlacklist();
+    }
+
+    // ================= 1. 對帳管理 =================
+    function updateKpiCards() {
+        const total = allBookingsCache.length;
+        const check = allBookingsCache.filter(b => b.payment_status === "待對帳").length;
+        const unpaid = allBookingsCache.filter(b => b.payment_status === "待匯款").length;
+        const paid = allBookingsCache.filter(b => b.payment_status === "已匯款").length;
+
+        document.getElementById("kpiTotal").innerText = total;
+        document.getElementById("kpiCheck").innerText = check;
+        document.getElementById("kpiUnpaid").innerText = unpaid;
+        document.getElementById("kpiPaid").innerText = paid;
+    }
+
+    function setBookingFilter(filterVal, btnEl) {
+        bookingFilter = filterVal;
+        document.querySelectorAll(".filter-chip").forEach(el => el.classList.remove("active"));
+        btnEl.classList.add("active");
+        renderAdminBookings();
+    }
+
     async function loadAdminBookings() {
         try {
-            const res = await fetch(`${API_URL}/api/admin/bookings?pwd=${currentPwd}`);
-            if (res.ok) renderAdminBookings(await res.json());
+            const res = await fetch(`${API_URL}/api/admin/bookings?pwd=${encodeURIComponent(currentPwd)}`);
+            if (res.ok) {
+                allBookingsCache = await res.json();
+                updateKpiCards();
+                renderAdminBookings();
+            }
         } catch (e) { console.error(e); }
     }
 
-    function renderAdminBookings(bookings) {
+    function renderAdminBookings() {
         const tbody = document.getElementById("adminBookingList");
         tbody.innerHTML = "";
-        if(bookings.length === 0) { tbody.innerHTML = "<tr><td colspan='5' class='text-muted text-center py-4'>目前沒有未來的預約紀錄。</td></tr>"; return; }
 
-        bookings.forEach(b => {
-            let statusBadge = ""; let expireHint = "";
-            if (b.payment_status === "已匯款") statusBadge = `<span class="badge bg-success">✅ 已匯款</span>`;
-            else if (b.payment_status === "待對帳") statusBadge = `<span class="badge bg-warning text-dark">👀 待對帳</span>`;
-            else {
-                statusBadge = `<span class="badge bg-danger">⏳ 待匯款</span>`;
+        const list = bookingFilter === "ALL"
+            ? allBookingsCache
+            : allBookingsCache.filter(b => b.payment_status === bookingFilter);
+
+        if (list.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="5" class="empty-cell text-muted">目前沒有符合條件的未來預約紀錄 ✨</td></tr>`;
+            return;
+        }
+
+        list.forEach(b => {
+            let statusBadge = "";
+            let expireHint = "";
+            if (b.payment_status === "已匯款") {
+                statusBadge = `<span class="pill-badge pill-paid">✅ 已匯款</span>`;
+            } else if (b.payment_status === "待對帳") {
+                statusBadge = `<span class="pill-badge pill-check">👀 待對帳</span>`;
+            } else {
+                statusBadge = `<span class="pill-badge pill-unpaid">⏳ 待匯款</span>`;
                 const diffHours = Math.floor((new Date(new Date(b.created_at).getTime() + 72 * 60 * 60 * 1000) - new Date()) / (1000 * 60 * 60));
-                expireHint = diffHours > 0 ? `<br><small class="text-danger fw-bold">剩餘 ${diffHours} 小時</small>` : `<br><small class="text-danger fw-bold">即將刪除</small>`;
+                expireHint = diffHours > 0
+                    ? `<div class="small text-danger fw-bold mt-1">剩餘 ${diffHours} 小時</div>`
+                    : `<div class="small text-danger fw-bold mt-1">即將自動取消</div>`;
             }
+
             tbody.innerHTML += `
                 <tr>
-                    <td><b>${b.start_time_display}</b><br><small class="text-muted d-none d-md-block">建單: ${b.created_at_display}</small></td>
-                    <td>${b.user_name}<br><small class="text-muted">${b.user_phone}</small></td>
-                    <td>${b.service_type}<br><span class="text-primary fw-bold">${b.remittance_last_5}</span></td>
-                    <td>${statusBadge}${expireHint}</td>
-                    <td>
-                        <select class="form-select form-select-sm d-inline-block w-auto" onchange="changeBookingStatus(${b.id}, this.value)">
-                            <option value="" disabled selected>切換狀態</option>
-                            <option value="已匯款">✅ 已匯款</option>
-                            <option value="待對帳">👀 待對帳</option>
-                            <option value="待匯款">⏳ 待匯款</option>
+                    <td data-label="預約時段">
+                        <div>
+                            <b style="color:var(--rose-dark);">${escapeHtml(b.start_time_display)}</b>
+                            <div class="small text-muted">建單：${escapeHtml(b.created_at_display)}</div>
+                        </div>
+                    </td>
+                    <td data-label="客戶資料">
+                        <div>
+                            <b>${escapeHtml(b.user_name)}</b>
+                            <div class="small text-muted">${escapeHtml(b.user_phone)}</div>
+                        </div>
+                    </td>
+                    <td data-label="部位 / 末5碼">
+                        <div>
+                            <span>${escapeHtml(b.service_type || "-")}</span>
+                            <div class="fw-bold" style="color:var(--rose-deep);">末5碼：${escapeHtml(b.remittance_last_5 || "-")}</div>
+                        </div>
+                    </td>
+                    <td data-label="狀態 / 倒數">
+                        <div>${statusBadge}${expireHint}</div>
+                    </td>
+                    <td data-label="切換狀態">
+                        <select class="status-select" onchange="changeBookingStatus(${b.id}, this.value)">
+                            <option value="已匯款" ${b.payment_status === "已匯款" ? "selected" : ""}>✅ 已匯款</option>
+                            <option value="待對帳" ${b.payment_status === "待對帳" ? "selected" : ""}>👀 待對帳</option>
+                            <option value="待匯款" ${b.payment_status === "待匯款" ? "selected" : ""}>⏳ 待匯款</option>
                         </select>
                     </td>
                 </tr>
@@ -271,30 +931,34 @@
 
     async function changeBookingStatus(id, newStatus) {
         try {
-            const res = await fetch(`${API_URL}/api/admin/bookings/${id}/status?status=${newStatus}&pwd=${currentPwd}`, { method: "PUT" });
-            if (res.ok) { Swal.fire({title: "更新成功", icon: "success", toast: true, position: "top-end", timer: 1500, showConfirmButton: false}); loadAdminBookings(); }
-        } catch (e) { Swal.fire("錯誤", "更新失敗", "error"); }
+            const res = await fetch(`${API_URL}/api/admin/bookings/${id}/status?status=${encodeURIComponent(newStatus)}&pwd=${encodeURIComponent(currentPwd)}`, { method: "PUT" });
+            if (res.ok) {
+                Swal.fire({ title: `已更新為「${newStatus}」`, icon: "success", toast: true, position: "top-end", timer: 1500, showConfirmButton: false });
+                loadAdminBookings();
+            }
+        } catch (e) { Swal.fire("錯誤", "狀態更新失敗", "error"); }
     }
 
-    // --- 熟客白名單 ---
+    // ================= 2. 熟客白名單 =================
     async function loadRegulars() {
         try {
-            const res = await fetch(`${API_URL}/api/admin/regulars?pwd=${currentPwd}`);
+            const res = await fetch(`${API_URL}/api/admin/regulars?pwd=${encodeURIComponent(currentPwd)}`);
             if (res.ok) {
                 allRegularsCache = await res.json();
                 document.getElementById("regularCount").innerText = `(共 ${allRegularsCache.length} 位)`;
-                renderRegulars(allRegularsCache);
+                filterRegulars();
             }
         } catch (e) { console.error(e); }
     }
 
     function filterRegulars() {
         const kw = document.getElementById("regSearch").value.trim().toLowerCase();
-        if (!kw) { renderRegulars(allRegularsCache); return; }
-        const filtered = allRegularsCache.filter(r =>
-            (r.user_name && r.user_name.toLowerCase().includes(kw)) ||
-            (r.user_phone && r.user_phone.toLowerCase().includes(kw))
-        );
+        const filtered = !kw
+            ? allRegularsCache
+            : allRegularsCache.filter(r =>
+                (r.user_name && r.user_name.toLowerCase().includes(kw)) ||
+                (r.user_phone && r.user_phone.toLowerCase().includes(kw))
+            );
         renderRegulars(filtered);
     }
 
@@ -302,19 +966,24 @@
         const tbody = document.getElementById("regularList");
         tbody.innerHTML = "";
         if (list.length === 0) {
-            tbody.innerHTML = "<tr><td colspan='4' class='text-muted text-center py-4'>尚無熟客名單，請點右上角「一鍵匯入舊客」</td></tr>";
+            tbody.innerHTML = `<tr><td colspan="4" class="empty-cell text-muted">查無熟客名單，請點右上角「一鍵匯入並整理舊客」</td></tr>`;
             return;
         }
         list.forEach(r => {
             const phoneHtml = r.has_phone
-                ? `<span>${r.user_phone}</span>`
-                : `<small class="text-warning fw-bold">${r.user_phone}</small>`;
+                ? `<span>${escapeHtml(r.user_phone)}</span>`
+                : `<span class="pill-badge pill-check" style="font-size:0.75rem;">尚未綁定（首次登入記錄）</span>`;
             tbody.innerHTML += `
                 <tr>
-                    <td><b>${r.user_name}</b></td>
-                    <td>${phoneHtml}</td>
-                    <td><small class="text-muted">${r.added_at}</small></td>
-                    <td><button class="btn btn-sm btn-outline-danger" onclick="deleteRegular(${r.id}, '${r.user_name}')">移除</button></td>
+                    <td data-label="熟客姓名"><b>${escapeHtml(r.user_name)}</b></td>
+                    <td data-label="綁定手機">${phoneHtml}</td>
+                    <td data-label="加入日期"><small class="text-muted">${escapeHtml(r.added_at)}</small></td>
+                    <td data-label="操作">
+                        <div class="d-flex justify-content-end justify-content-md-center gap-1">
+                            <button class="btn btn-sm btn-soft" onclick="editRegular(${r.id})">✏️ 編輯</button>
+                            <button class="btn btn-sm btn-outline-danger" style="border-radius:999px;" onclick="deleteRegular(${r.id})">移除</button>
+                        </div>
+                    </td>
                 </tr>
             `;
         });
@@ -323,60 +992,128 @@
     async function addRegular() {
         const name = document.getElementById("regName").value.trim();
         const phone = document.getElementById("regPhone").value.trim();
-        if (!name) { Swal.fire("提示", "請填寫熟客姓名", "warning"); return; }
+        if (!name) { Swal.fire({ title: "請填寫姓名", text: "熟客姓名為必填欄位喔！", icon: "warning", confirmButtonColor: "#B98C99" }); return; }
         try {
-            const res = await fetch(`${API_URL}/api/admin/regulars?pwd=${currentPwd}`, {
+            const res = await fetch(`${API_URL}/api/admin/regulars?pwd=${encodeURIComponent(currentPwd)}`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ user_name: name, user_phone: phone || null })
             });
             const data = await res.json();
             if (res.ok) {
-                Swal.fire("成功", data.message, "success");
+                Swal.fire({ title: "開通成功", text: data.message, icon: "success", confirmButtonColor: "#B98C99" });
                 document.getElementById("regName").value = "";
                 document.getElementById("regPhone").value = "";
                 loadRegulars();
-            } else Swal.fire("提示", data.detail, "warning");
+            } else Swal.fire({ title: "提示", text: data.detail, icon: "warning", confirmButtonColor: "#B98C99" });
         } catch (e) { Swal.fire("錯誤", "無法連線至伺服器", "error"); }
     }
 
-    async function deleteRegular(id, name) {
-        if (!confirm(`確定要將「${name}」移出熟客白名單嗎？（移除後她將無法登入預約）`)) return;
+    async function editRegular(id) {
+        const target = allRegularsCache.find(r => r.id === id);
+        if (!target) return;
+        const currentPhone = target.has_phone ? target.user_phone : "";
+
+        const { value: formValues } = await Swal.fire({
+            title: "編輯熟客資料",
+            html: `
+                <input id="swal-reg-name" class="swal2-input" placeholder="姓名（可用 / 設別名）" value="${escapeHtml(target.user_name)}">
+                <input id="swal-reg-phone" class="swal2-input" placeholder="手機號碼（可留空）" value="${escapeHtml(currentPhone)}">
+            `,
+            focusConfirm: false,
+            showCancelButton: true,
+            confirmButtonText: "儲存",
+            cancelButtonText: "取消",
+            confirmButtonColor: "#B98C99",
+            preConfirm: () => {
+                const name = document.getElementById("swal-reg-name").value.trim();
+                const phone = document.getElementById("swal-reg-phone").value.trim();
+                if (!name) {
+                    Swal.showValidationMessage("姓名不可空白！");
+                    return false;
+                }
+                return { user_name: name, user_phone: phone || null };
+            }
+        });
+
+        if (!formValues) return;
         try {
-            const res = await fetch(`${API_URL}/api/admin/regulars/${id}?pwd=${currentPwd}`, { method: "DELETE" });
+            const res = await fetch(`${API_URL}/api/admin/regulars/${id}?pwd=${encodeURIComponent(currentPwd)}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(formValues)
+            });
+            const data = await res.json();
+            if (res.ok) {
+                Swal.fire({ title: data.message, icon: "success", toast: true, position: "top-end", timer: 1500, showConfirmButton: false });
+                loadRegulars();
+            } else Swal.fire("失敗", data.detail, "error");
+        } catch (e) { Swal.fire("錯誤", "無法連線至伺服器", "error"); }
+    }
+
+    async function deleteRegular(id) {
+        const target = allRegularsCache.find(r => r.id === id);
+        const name = target ? target.user_name : "此熟客";
+        const result = await Swal.fire({
+            title: `移除「${name}」？`,
+            text: "移除後她將無法登入預約網站。",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "確定移除",
+            cancelButtonText: "取消",
+            confirmButtonColor: "#C45B6A"
+        });
+        if (!result.isConfirmed) return;
+        try {
+            const res = await fetch(`${API_URL}/api/admin/regulars/${id}?pwd=${encodeURIComponent(currentPwd)}`, { method: "DELETE" });
             if (res.ok) loadRegulars();
         } catch (e) {}
     }
 
     async function syncRegulars() {
-        Swal.fire({ title: '正在掃描歷史紀錄與日曆...', didOpen: () => Swal.showLoading() });
+        Swal.fire({ title: "正在掃描日曆與歷史紀錄...", allowOutsideClick: false, didOpen: () => Swal.showLoading() });
         try {
-            const res = await fetch(`${API_URL}/api/sync-regulars?pwd=${currentPwd}`, { method: "POST" });
+            const res = await fetch(`${API_URL}/api/sync-regulars?pwd=${encodeURIComponent(currentPwd)}`, { method: "POST" });
             const data = await res.json();
             if (res.ok) {
-                Swal.fire("匯入完成", data.message, "success");
+                Swal.fire({ title: "匯入與整理完成", text: data.message, icon: "success", confirmButtonColor: "#B98C99" });
                 loadRegulars();
             } else Swal.fire("失敗", data.detail, "error");
         } catch (e) { Swal.fire("錯誤", "連線失敗", "error"); }
     }
 
-    // --- 日誌管理 ---
+    // ================= 3. 操作日誌 =================
     async function loadLogs() {
         try {
-            const res = await fetch(`${API_URL}/api/admin/logs?pwd=${currentPwd}`);
+            const res = await fetch(`${API_URL}/api/admin/logs?pwd=${encodeURIComponent(currentPwd)}`);
             if (res.ok) {
                 const logs = await res.json();
                 const tbody = document.getElementById("logList");
                 tbody.innerHTML = "";
-                if(logs.length === 0) { tbody.innerHTML = "<tr><td colspan='4' class='text-muted text-center py-4'>目前無紀錄</td></tr>"; return; }
+                if (logs.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="4" class="empty-cell text-muted">目前尚無操作紀錄</td></tr>`;
+                    return;
+                }
                 logs.forEach(l => {
-                    let badgeClass = l.action_type === "預約" ? "bg-primary" : (l.action_type === "取消" ? "bg-warning text-dark" : "bg-danger");
+                    let pillClass = "pill-unpaid";
+                    if (l.action_type === "預約") pillClass = "pill-book";
+                    else if (l.action_type === "取消") pillClass = "pill-check";
                     tbody.innerHTML += `
                         <tr>
-                            <td class="text-muted"><small>${l.action_time}</small></td>
-                            <td><span class="badge ${badgeClass}">${l.action_type}</span></td>
-                            <td><b>${l.user_name}</b><br><small>${l.user_phone}</small></td>
-                            <td><b class="text-primary">${l.target_time}</b><br><small class="text-muted">${l.details || ''}</small></td>
+                            <td data-label="動作時間"><small class="text-muted">${escapeHtml(l.action_time)}</small></td>
+                            <td data-label="事件類型"><span class="pill-badge ${pillClass}">${escapeHtml(l.action_type)}</span></td>
+                            <td data-label="客戶資料">
+                                <div>
+                                    <b>${escapeHtml(l.user_name)}</b>
+                                    <div class="small text-muted">${escapeHtml(l.user_phone)}</div>
+                                </div>
+                            </td>
+                            <td data-label="目標時段 / 詳情">
+                                <div>
+                                    <b style="color:var(--rose-deep);">${escapeHtml(l.target_time)}</b>
+                                    <div class="small text-muted">${escapeHtml(l.details || "")}</div>
+                                </div>
+                            </td>
                         </tr>
                     `;
                 });
@@ -384,22 +1121,26 @@
         } catch (e) { console.error(e); }
     }
 
-    // --- VIP 管理 ---
+    // ================= 4. VIP 管理 =================
     async function loadVips() {
         try {
-            const res = await fetch(`${API_URL}/api/vips?pwd=${currentPwd}`);
+            const res = await fetch(`${API_URL}/api/vips?pwd=${encodeURIComponent(currentPwd)}`);
             if (res.ok) {
-                const vips = await res.json();
+                allVipsCache = await res.json();
                 const tbody = document.getElementById("vipList");
                 tbody.innerHTML = "";
-                if(vips.length === 0) { tbody.innerHTML = "<tr><td colspan='4' class='text-muted text-center py-4'>目前無名單</td></tr>"; return; }
-                vips.forEach(vip => {
+                if (allVipsCache.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="4" class="empty-cell text-muted">目前無 VIP 名單</td></tr>`;
+                    return;
+                }
+                allVipsCache.forEach((vip, idx) => {
+                    const noPhone = vip.user_phone === "尚未提供電話";
                     tbody.innerHTML += `
                         <tr>
-                            <td><b>${vip.user_name}</b></td>
-                            <td style="color: ${vip.user_phone === '尚未提供電話' ? '#d9534f' : '#5C4E54'}">${vip.user_phone}</td>
-                            <td><span class="badge bg-success">👑 VIP</span></td>
-                            <td><button class="btn btn-sm btn-outline-danger" onclick="deleteVip('${vip.user_name}')">移除</button></td>
+                            <td data-label="姓名"><b>${escapeHtml(vip.user_name)}</b></td>
+                            <td data-label="聯絡電話" style="color:${noPhone ? '#C45B6A' : 'var(--ink-main)'};">${escapeHtml(vip.user_phone)}</td>
+                            <td data-label="身分"><span class="pill-badge pill-vip">👑 VIP</span></td>
+                            <td data-label="操作"><button class="btn btn-sm btn-outline-danger" style="border-radius:999px;" onclick="deleteVipByIdx(${idx})">移除</button></td>
                         </tr>
                     `;
                 });
@@ -410,51 +1151,72 @@
     async function addVip() {
         const name = document.getElementById("newName").value.trim();
         const phone = document.getElementById("newPhone").value.trim();
-        if (!name) { Swal.fire("提示", "請填寫姓名", "warning"); return; }
+        if (!name) { Swal.fire({ title: "提示", text: "請填寫 VIP 姓名", icon: "warning", confirmButtonColor: "#B98C99" }); return; }
         try {
-            const res = await fetch(`${API_URL}/api/vips?pwd=${currentPwd}`, {
-                method: "POST", headers: { "Content-Type": "application/json" },
+            const res = await fetch(`${API_URL}/api/vips?pwd=${encodeURIComponent(currentPwd)}`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ user_name: name, user_phone: phone || null })
             });
-            if (res.ok) { Swal.fire("成功", "新增VIP", "success"); loadVips(); }
-            else Swal.fire("失敗", (await res.json()).detail, "error");
+            const data = await res.json();
+            if (res.ok) {
+                Swal.fire({ title: "新增成功", text: data.message, icon: "success", confirmButtonColor: "#B98C99" });
+                document.getElementById("newName").value = "";
+                document.getElementById("newPhone").value = "";
+                loadVips();
+            } else Swal.fire("失敗", data.detail, "error");
         } catch (e) {}
     }
 
-    async function deleteVip(name) {
-        if (!confirm(`確定移除 ${name} 嗎？`)) return;
+    async function deleteVipByIdx(idx) {
+        const vip = allVipsCache[idx];
+        if (!vip) return;
+        const result = await Swal.fire({
+            title: `移除 VIP「${vip.user_name}」？`,
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "確定移除",
+            cancelButtonText: "取消",
+            confirmButtonColor: "#C45B6A"
+        });
+        if (!result.isConfirmed) return;
         try {
-            const res = await fetch(`${API_URL}/api/vips/${encodeURIComponent(name)}?pwd=${currentPwd}`, { method: "DELETE" });
+            const res = await fetch(`${API_URL}/api/vips/${encodeURIComponent(vip.user_name)}?pwd=${encodeURIComponent(currentPwd)}`, { method: "DELETE" });
             if (res.ok) loadVips();
         } catch (e) {}
     }
 
     async function syncVips() {
-        Swal.fire({ title: '掃描中...', didOpen: () => Swal.showLoading() });
+        Swal.fire({ title: "掃描日曆 VIP 中...", allowOutsideClick: false, didOpen: () => Swal.showLoading() });
         try {
-            const res = await fetch(`${API_URL}/api/sync-vips?pwd=${currentPwd}`, { method: "POST" });
-            if (res.ok) { Swal.fire("完成", "", "success"); loadVips(); }
+            const res = await fetch(`${API_URL}/api/sync-vips?pwd=${encodeURIComponent(currentPwd)}`, { method: "POST" });
+            const data = await res.json();
+            if (res.ok) {
+                Swal.fire({ title: "同步完成", text: data.message, icon: "success", confirmButtonColor: "#B98C99" });
+                loadVips();
+            } else Swal.fire("失敗", data.detail, "error");
         } catch (e) {}
     }
 
-    // --- 黑名單管理 ---
+    // ================= 5. 黑名單管理 =================
     async function loadBlacklist() {
         try {
-            const res = await fetch(`${API_URL}/api/admin/blacklist?pwd=${currentPwd}`);
+            const res = await fetch(`${API_URL}/api/admin/blacklist?pwd=${encodeURIComponent(currentPwd)}`);
             if (res.ok) {
                 const bl = await res.json();
                 const tbody = document.getElementById("blacklistList");
                 tbody.innerHTML = "";
-                if(bl.length === 0) { tbody.innerHTML = "<tr><td colspan='4' class='text-muted text-center py-4'>目前無黑名單</td></tr>"; return; }
+                if (bl.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="4" class="empty-cell text-muted">目前沒有黑名單紀錄 ✨</td></tr>`;
+                    return;
+                }
                 bl.forEach(b => {
-                    let nameStr = b.user_name || '未提供';
-                    let phoneStr = b.user_phone || '未提供';
                     tbody.innerHTML += `
                         <tr>
-                            <td><b>${nameStr}</b></td>
-                            <td class="text-danger fw-bold">${phoneStr}</td>
-                            <td><small class="text-muted">${b.reason || '無'}</small></td>
-                            <td><button class="btn btn-sm btn-outline-secondary" onclick="removeBlacklist(${b.id})">解除</button></td>
+                            <td data-label="姓名"><b>${escapeHtml(b.user_name || "未提供")}</b></td>
+                            <td data-label="聯絡電話" class="text-danger fw-bold">${escapeHtml(b.user_phone || "未提供")}</td>
+                            <td data-label="封鎖原因"><small class="text-muted">${escapeHtml(b.reason || "無")}</small></td>
+                            <td data-label="操作"><button class="btn btn-sm btn-outline-secondary" style="border-radius:999px;" onclick="removeBlacklist(${b.id})">解除封鎖</button></td>
                         </tr>
                     `;
                 });
@@ -467,28 +1229,43 @@
         const phone = document.getElementById("blPhone").value.trim();
         const reason = document.getElementById("blReason").value.trim();
 
-        if (!name && !phone) { Swal.fire("提示", "姓名與電話請至少填寫一項！", "warning"); return; }
-
+        if (!name && !phone) {
+            Swal.fire({ title: "提示", text: "姓名與電話請至少填寫一項！", icon: "warning", confirmButtonColor: "#B98C99" });
+            return;
+        }
         try {
-            const res = await fetch(`${API_URL}/api/admin/blacklist?pwd=${currentPwd}`, {
-                method: "POST", headers: { "Content-Type": "application/json" },
+            const res = await fetch(`${API_URL}/api/admin/blacklist?pwd=${encodeURIComponent(currentPwd)}`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ user_name: name || null, user_phone: phone || null, reason: reason || null })
             });
+            const data = await res.json();
             if (res.ok) {
-                Swal.fire("成功", "已加入黑名單", "success");
+                Swal.fire({ title: "已加入黑名單", icon: "success", confirmButtonColor: "#B98C99" });
                 document.getElementById("blName").value = "";
                 document.getElementById("blPhone").value = "";
                 document.getElementById("blReason").value = "";
                 loadBlacklist();
-            } else Swal.fire("失敗", (await res.json()).detail, "error");
-        } catch (e) { Swal.fire("錯誤", "無法連上伺服器", "error"); }
+            } else Swal.fire("失敗", data.detail, "error");
+        } catch (e) { Swal.fire("錯誤", "無法連線至伺服器", "error"); }
     }
 
     async function removeBlacklist(id) {
-        if (!confirm(`確定要解除封鎖嗎？`)) return;
+        const result = await Swal.fire({
+            title: "確定要解除封鎖嗎？",
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonText: "解除封鎖",
+            cancelButtonText: "取消",
+            confirmButtonColor: "#B98C99"
+        });
+        if (!result.isConfirmed) return;
         try {
-            const res = await fetch(`${API_URL}/api/admin/blacklist/${id}?pwd=${currentPwd}`, { method: "DELETE" });
-            if (res.ok) { Swal.fire("已解除", "", "success"); loadBlacklist(); }
+            const res = await fetch(`${API_URL}/api/admin/blacklist/${id}?pwd=${encodeURIComponent(currentPwd)}`, { method: "DELETE" });
+            if (res.ok) {
+                Swal.fire({ title: "已解除封鎖", icon: "success", toast: true, position: "top-end", timer: 1500, showConfirmButton: false });
+                loadBlacklist();
+            }
         } catch (e) {}
     }
 </script>
