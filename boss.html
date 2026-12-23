@@ -15,14 +15,13 @@
         .btn-primary:hover { background-color: #B08E98; }
         .btn-sync { background-color: #8A737A; color: white; font-weight: bold; }
         .btn-sync:hover { background-color: #5C4E54; color: white; }
-        
+
         table { margin-top: 20px; width: 100%; font-size: 0.95rem; }
         th { background-color: #FCFAFB !important; color: #AE8B96 !important; }
-        .badge-vip { background-color: #A3C2A3; color: white; padding: 5px 10px; border-radius: 12px; font-size: 0.85rem;}
-        
+
         #loginSection { max-width: 400px; margin: 100px auto; background: white; padding: 30px; border-radius: 20px; box-shadow: 0 8px 24px rgba(174, 139, 150, 0.15); text-align: center;}
         #mainContent { display: none; }
-        
+
         .nav-pills { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 10px; }
         .nav-pills .nav-link { color: #8A737A; border-radius: 12px; margin-right: 10px; margin-bottom: 5px; white-space: nowrap; }
         .nav-pills .nav-link.active { background-color: #C2A3AC; color: white; font-weight: bold;}
@@ -31,19 +30,24 @@
         @media (max-width: 768px) {
             .container { padding: 15px; }
             h2 { font-size: 1.3rem; }
-            
+
             .table-responsive table, .table-responsive thead, .table-responsive tbody, .table-responsive th, .table-responsive td, .table-responsive tr { display: block; }
             .table-responsive thead tr { position: absolute; top: -9999px; left: -9999px; }
             .table-responsive tr { border: 1px solid #E0D4D8; border-radius: 10px; margin-bottom: 15px; background-color: white; padding: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
             .table-responsive td { border: none; border-bottom: 1px solid #F5EEF0; position: relative; padding-left: 45%; text-align: left !important; min-height: 40px; display: flex; align-items: center; word-break: break-all; }
             .table-responsive td:last-child { border-bottom: 0; }
             .table-responsive td:before { position: absolute; top: 50%; left: 10px; transform: translateY(-50%); width: 40%; white-space: nowrap; font-weight: bold; color: #8A737A; font-size: 0.9rem; }
-            
+
             #adminBookingList td:nth-of-type(1):before { content: "預約時段"; }
             #adminBookingList td:nth-of-type(2):before { content: "客戶資料"; }
             #adminBookingList td:nth-of-type(3):before { content: "部位/末5碼"; }
             #adminBookingList td:nth-of-type(4):before { content: "狀態/倒數"; }
             #adminBookingList td:nth-of-type(5):before { content: "老闆操作"; }
+
+            #regularList td:nth-of-type(1):before { content: "熟客姓名"; }
+            #regularList td:nth-of-type(2):before { content: "綁定電話"; }
+            #regularList td:nth-of-type(3):before { content: "加入日期"; }
+            #regularList td:nth-of-type(4):before { content: "操作"; }
 
             #vipList td:nth-of-type(1):before { content: "姓名"; }
             #vipList td:nth-of-type(2):before { content: "聯絡電話"; }
@@ -74,10 +78,13 @@
 </div>
 
 <div class="container" id="mainContent">
-    
+
     <ul class="nav nav-pills mb-4 justify-content-start justify-content-md-center" id="pills-tab" role="tablist">
         <li class="nav-item" role="presentation">
             <button class="nav-link active" id="pills-booking-tab" data-bs-toggle="pill" data-bs-target="#pills-booking" type="button" role="tab" onclick="loadAdminBookings()">📅 對帳管理</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="pills-regular-tab" data-bs-toggle="pill" data-bs-target="#pills-regular" type="button" role="tab" onclick="loadRegulars()">🔑 熟客白名單</button>
         </li>
         <li class="nav-item" role="presentation">
             <button class="nav-link" id="pills-log-tab" data-bs-toggle="pill" data-bs-target="#pills-log" type="button" role="tab" onclick="loadLogs()">📝 操作日誌</button>
@@ -91,7 +98,7 @@
     </ul>
 
     <div class="tab-content" id="pills-tabContent">
-        
+
         <!-- ================= 對帳管理 ================= -->
         <div class="tab-pane fade show active" id="pills-booking" role="tabpanel">
             <div class="alert alert-info" style="background-color: #FCFAFB; border-color: #E0D4D8; color: #8A737A; font-size: 0.9rem;">
@@ -105,10 +112,38 @@
             </div>
         </div>
 
+        <!-- ================= 熟客白名單 ================= -->
+        <div class="tab-pane fade" id="pills-regular" role="tabpanel">
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                <h5 class="mb-0" style="color: #AE8B96; font-weight: bold;">🔑 熟客白名單 <small id="regularCount" class="text-muted fs-6"></small></h5>
+                <button class="btn btn-sync btn-sm" onclick="syncRegulars()">✨ 一鍵匯入舊客 (日曆/紀錄)</button>
+            </div>
+            <div class="alert alert-light border" style="border-color: #E0D4D8 !important; color: #8A737A; font-size: 0.9rem;">
+                🔐 只有在名單內的客人才能登入預約網站。新客或熟客介紹的朋友私訊官方 LINE 經同意後，直接從下方開通即可。
+            </div>
+            <div class="card mb-3" style="border-color: #E0D4D8;">
+                <div class="card-body p-3">
+                    <h6 class="card-title mb-2" style="color: #8A737A;">開通新熟客</h6>
+                    <div class="row g-2">
+                        <div class="col-md-5 col-12"><input type="text" id="regName" class="form-control" placeholder="客人姓名 (必填)"></div>
+                        <div class="col-md-5 col-12"><input type="tel" id="regPhone" class="form-control" placeholder="手機號碼 (可留空，首次登入自動綁定)"></div>
+                        <div class="col-md-2 col-12"><button class="btn btn-primary w-100" onclick="addRegular()">開通</button></div>
+                    </div>
+                </div>
+            </div>
+            <input type="text" id="regSearch" class="form-control mb-2" placeholder="🔍 搜尋熟客姓名或電話..." oninput="filterRegulars()">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle text-center m-0">
+                    <thead><tr><th>熟客姓名</th><th>綁定電話</th><th>加入日期</th><th>操作</th></tr></thead>
+                    <tbody id="regularList"></tbody>
+                </table>
+            </div>
+        </div>
+
         <!-- ================= 操作日誌 ================= -->
         <div class="tab-pane fade" id="pills-log" role="tabpanel">
             <div class="alert alert-secondary" style="font-size: 0.9rem;">
-                👀 這裡會記錄客人「成功預約」、「手動取消」以及「系統因逾期取消」的紀錄，方便核對訂金退款。
+                👀 這裡會記錄客人「成功預約」、「手動取消」、「逾期取消」以及「拒絕預約」的紀錄，方便核對訂金退款。
             </div>
             <div class="table-responsive">
                 <table class="table table-hover align-middle text-center m-0">
@@ -145,7 +180,7 @@
         <!-- ================= 黑名單管理 ================= -->
         <div class="tab-pane fade" id="pills-blacklist" role="tabpanel">
             <div class="alert alert-danger" style="font-size: 0.9rem;">
-                🚫 加入黑名單的客人，未來在預約網站送出資料時，系統會直接拒絕受理。
+                🚫 加入黑名單的客人，即使原本在熟客白名單內，也會被系統優先擋下。
             </div>
             <div class="card mb-4" style="border-color: #d9534f;">
                 <div class="card-body p-3">
@@ -173,6 +208,7 @@
 <script>
     const API_URL = "https://nail-booking-api-bx93.onrender.com";
     let currentPwd = "";
+    let allRegularsCache = [];
 
     document.getElementById("bossPwd").addEventListener("keypress", function(event) {
         if (event.key === "Enter") login();
@@ -204,7 +240,7 @@
         const tbody = document.getElementById("adminBookingList");
         tbody.innerHTML = "";
         if(bookings.length === 0) { tbody.innerHTML = "<tr><td colspan='5' class='text-muted text-center py-4'>目前沒有未來的預約紀錄。</td></tr>"; return; }
-        
+
         bookings.forEach(b => {
             let statusBadge = ""; let expireHint = "";
             if (b.payment_status === "已匯款") statusBadge = `<span class="badge bg-success">✅ 已匯款</span>`;
@@ -238,6 +274,90 @@
             const res = await fetch(`${API_URL}/api/admin/bookings/${id}/status?status=${newStatus}&pwd=${currentPwd}`, { method: "PUT" });
             if (res.ok) { Swal.fire({title: "更新成功", icon: "success", toast: true, position: "top-end", timer: 1500, showConfirmButton: false}); loadAdminBookings(); }
         } catch (e) { Swal.fire("錯誤", "更新失敗", "error"); }
+    }
+
+    // --- 熟客白名單 ---
+    async function loadRegulars() {
+        try {
+            const res = await fetch(`${API_URL}/api/admin/regulars?pwd=${currentPwd}`);
+            if (res.ok) {
+                allRegularsCache = await res.json();
+                document.getElementById("regularCount").innerText = `(共 ${allRegularsCache.length} 位)`;
+                renderRegulars(allRegularsCache);
+            }
+        } catch (e) { console.error(e); }
+    }
+
+    function filterRegulars() {
+        const kw = document.getElementById("regSearch").value.trim().toLowerCase();
+        if (!kw) { renderRegulars(allRegularsCache); return; }
+        const filtered = allRegularsCache.filter(r =>
+            (r.user_name && r.user_name.toLowerCase().includes(kw)) ||
+            (r.user_phone && r.user_phone.toLowerCase().includes(kw))
+        );
+        renderRegulars(filtered);
+    }
+
+    function renderRegulars(list) {
+        const tbody = document.getElementById("regularList");
+        tbody.innerHTML = "";
+        if (list.length === 0) {
+            tbody.innerHTML = "<tr><td colspan='4' class='text-muted text-center py-4'>尚無熟客名單，請點右上角「一鍵匯入舊客」</td></tr>";
+            return;
+        }
+        list.forEach(r => {
+            const phoneHtml = r.has_phone
+                ? `<span>${r.user_phone}</span>`
+                : `<small class="text-warning fw-bold">${r.user_phone}</small>`;
+            tbody.innerHTML += `
+                <tr>
+                    <td><b>${r.user_name}</b></td>
+                    <td>${phoneHtml}</td>
+                    <td><small class="text-muted">${r.added_at}</small></td>
+                    <td><button class="btn btn-sm btn-outline-danger" onclick="deleteRegular(${r.id}, '${r.user_name}')">移除</button></td>
+                </tr>
+            `;
+        });
+    }
+
+    async function addRegular() {
+        const name = document.getElementById("regName").value.trim();
+        const phone = document.getElementById("regPhone").value.trim();
+        if (!name) { Swal.fire("提示", "請填寫熟客姓名", "warning"); return; }
+        try {
+            const res = await fetch(`${API_URL}/api/admin/regulars?pwd=${currentPwd}`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ user_name: name, user_phone: phone || null })
+            });
+            const data = await res.json();
+            if (res.ok) {
+                Swal.fire("成功", data.message, "success");
+                document.getElementById("regName").value = "";
+                document.getElementById("regPhone").value = "";
+                loadRegulars();
+            } else Swal.fire("提示", data.detail, "warning");
+        } catch (e) { Swal.fire("錯誤", "無法連線至伺服器", "error"); }
+    }
+
+    async function deleteRegular(id, name) {
+        if (!confirm(`確定要將「${name}」移出熟客白名單嗎？（移除後她將無法登入預約）`)) return;
+        try {
+            const res = await fetch(`${API_URL}/api/admin/regulars/${id}?pwd=${currentPwd}`, { method: "DELETE" });
+            if (res.ok) loadRegulars();
+        } catch (e) {}
+    }
+
+    async function syncRegulars() {
+        Swal.fire({ title: '正在掃描歷史紀錄與日曆...', didOpen: () => Swal.showLoading() });
+        try {
+            const res = await fetch(`${API_URL}/api/sync-regulars?pwd=${currentPwd}`, { method: "POST" });
+            const data = await res.json();
+            if (res.ok) {
+                Swal.fire("匯入完成", data.message, "success");
+                loadRegulars();
+            } else Swal.fire("失敗", data.detail, "error");
+        } catch (e) { Swal.fire("錯誤", "連線失敗", "error"); }
     }
 
     // --- 日誌管理 ---
@@ -296,7 +416,7 @@
                 method: "POST", headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ user_name: name, user_phone: phone || null })
             });
-            if (res.ok) { Swal.fire("成功", "新增VIP", "success"); loadVips(); } 
+            if (res.ok) { Swal.fire("成功", "新增VIP", "success"); loadVips(); }
             else Swal.fire("失敗", (await res.json()).detail, "error");
         } catch (e) {}
     }
@@ -346,9 +466,9 @@
         const name = document.getElementById("blName").value.trim();
         const phone = document.getElementById("blPhone").value.trim();
         const reason = document.getElementById("blReason").value.trim();
-        
+
         if (!name && !phone) { Swal.fire("提示", "姓名與電話請至少填寫一項！", "warning"); return; }
-        
+
         try {
             const res = await fetch(`${API_URL}/api/admin/blacklist?pwd=${currentPwd}`, {
                 method: "POST", headers: { "Content-Type": "application/json" },
@@ -359,7 +479,7 @@
                 document.getElementById("blName").value = "";
                 document.getElementById("blPhone").value = "";
                 document.getElementById("blReason").value = "";
-                loadBlacklist(); 
+                loadBlacklist();
             } else Swal.fire("失敗", (await res.json()).detail, "error");
         } catch (e) { Swal.fire("錯誤", "無法連上伺服器", "error"); }
     }
@@ -371,7 +491,6 @@
             if (res.ok) { Swal.fire("已解除", "", "success"); loadBlacklist(); }
         } catch (e) {}
     }
-
 </script>
 </body>
 </html>
